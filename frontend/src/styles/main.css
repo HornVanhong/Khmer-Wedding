@@ -25,7 +25,7 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--color-ivory); }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto !important; }
 }
 
 /* FE-303–FE-305: editorial presentation for the three invitation families. */

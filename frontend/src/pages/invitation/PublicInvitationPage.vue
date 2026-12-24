@@ -25,6 +25,8 @@ import InvitationRsvp from '@/components/wedding/InvitationRsvp.vue'
 import LanguageSwitcher from '@/components/common/LanguageSwitcher.vue'
 import KhmerFrame, { type KhmerFrameVariant } from '@/components/wedding/KhmerFrame.vue'
 import WeddingMusicPlayer from '@/components/wedding/WeddingMusicPlayer.vue'
+import DevataFlowerShower from '@/components/wedding/DevataFlowerShower.vue'
+import WeddingCurtainReveal from '@/components/wedding/WeddingCurtainReveal.vue'
 
 const route = useRoute()
 const { locale } = useLocale()
@@ -37,7 +39,13 @@ const slug = computed(() => String(route.params.slug))
 const invitation = computed(() => weddingStore.getInvitationBySlug(slug.value))
 const opened = ref(false)
 const envelopeOpening = ref(false)
+const showCurtain = ref(false)
+const curtainOpen = ref(false)
+const showDevataShower = ref(false)
 let openTimer: ReturnType<typeof setTimeout> | undefined
+let curtainStartTimer: ReturnType<typeof setTimeout> | undefined
+let curtainEndTimer: ReturnType<typeof setTimeout> | undefined
+let devataTimer: ReturnType<typeof setTimeout> | undefined
 
 const frameOptions: ReadonlyArray<{ id: KhmerFrameVariant; en: string; km: string }> = [
   { id: 'romduol-floral', en: 'Romduol', km: 'ផ្ការំដួល' },
@@ -54,17 +62,31 @@ const selectedFrame = computed<KhmerFrameVariant>({
 function openInvitation(): void {
   if (envelopeOpening.value) return
   musicPlayerRef.value?.start()
-  const reducedMotion =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (reducedMotion) {
-    opened.value = true
-    return
-  }
   envelopeOpening.value = true
+
+  // 1. Let 3D envelope open & letter rise first, then gracefully draw in closed curtains
+  curtainStartTimer = setTimeout(() => {
+    showCurtain.value = true
+    curtainOpen.value = false
+  }, 1050)
+
+  // 2. Reveal underlying invitation behind closed curtains, pause briefly, then slowly part curtains
   openTimer = setTimeout(() => {
     opened.value = true
-  }, 1150)
+    setTimeout(() => {
+      curtainOpen.value = true
+    }, 180)
+  }, 1550)
+
+  // 3. Flying Devatas soar out gracefully while curtains are parting
+  devataTimer = setTimeout(() => {
+    showDevataShower.value = true
+  }, 2450)
+
+  // 4. Clean up curtain overlay after slow 2.6s parting completes
+  curtainEndTimer = setTimeout(() => {
+    showCurtain.value = false
+  }, 4600)
 }
 
 function toggleMusic(): void {
@@ -144,6 +166,9 @@ onMounted(() => {
 onUnmounted(() => {
   if (timer) clearInterval(timer)
   if (openTimer) clearTimeout(openTimer)
+  if (curtainStartTimer) clearTimeout(curtainStartTimer)
+  if (curtainEndTimer) clearTimeout(curtainEndTimer)
+  if (devataTimer) clearTimeout(devataTimer)
   window.removeEventListener('keydown', onKeydown)
 })
 </script>
@@ -802,6 +827,20 @@ onUnmounted(() => {
       :locale="locale"
       :visible="opened"
       @update:playing="isMusicPlaying = $event"
+    />
+
+    <!-- Royal Silk Curtains Parting Open Before Devatas Emerge -->
+    <WeddingCurtainReveal
+      :active="showCurtain"
+      :open="curtainOpen"
+      :template-key="invitation.templateKey"
+    />
+
+    <!-- Celestial Khmer Devata Scattering Blessing Flowers on Open -->
+    <DevataFlowerShower
+      :active="showDevataShower"
+      :locale="locale"
+      @done="showDevataShower = false"
     />
   </main>
 
