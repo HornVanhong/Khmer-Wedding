@@ -1,0 +1,3 @@
+:root { font-family: 'DM Sans', 'Noto Sans Khmer', sans-serif; color: var(--color-espresso); }
+:lang(km) { font-family: 'Noto Serif Khmer', 'Noto Sans Khmer', sans-serif; line-height: 1.85; }
+h1, h2, h3, .font-display { font-family: 'Playfair Display', 'Noto Serif Khmer', serif; }

@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './typography.css';
+
+@theme inline {
+  --color-background: var(--color-ivory);
+  --color-foreground: var(--color-espresso);
+  --color-card: var(--color-white);
+  --color-card-foreground: var(--color-espresso);
+  --color-primary: var(--color-espresso);
+  --color-primary-foreground: var(--color-white);
+  --color-secondary: var(--color-sand);
+  --color-secondary-foreground: var(--color-espresso);
+  --color-muted: var(--color-sand);
+  --color-muted-foreground: #756a60;
+  --color-accent: var(--color-accent);
+  --color-accent-foreground: var(--color-espresso);
+  --color-border: var(--color-sand);
+  --color-input: var(--color-sand);
+  --color-ring: var(--color-champagne);
+  --radius: .375rem;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-ivory); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* FE-303–FE-305: editorial presentation for the three invitation families. */
+.template-card-art::before,
+.template-card-art::after { content: ''; position: absolute; inset: 0; }
+.template-card-art::before { background-position: center; background-size: cover; opacity: .86; transition: transform .7s ease; }
+.group:hover .template-card-art::before { transform: scale(1.06); }
+.template-card-art::after { background: linear-gradient(180deg, rgba(41,32,28,.1), rgba(41,32,28,.55)); }
+.template-card-luxury::before { background-image: url('../assets/wedding-backdrop.jpg'); }
+.template-card-khmer-traditional::before { background-image: url('../assets/wedding-ceremony.jpg'); }
+.template-card-modern-minimalist::before { background-image: url('../assets/cambodian-couple.jpg'); }
+.template-card-khmer-traditional::after { background: linear-gradient(180deg, rgba(128,45,50,.28), rgba(70,20,24,.72)); }
+.template-card-modern-minimalist::after { background: linear-gradient(180deg, rgba(41,32,28,.05), rgba(41,32,28,.52)); }
+@media (prefers-reduced-motion: reduce) { .template-card-art::before, .template-card, .template-mini-invite { transition: none !important; } }
+.landing-hero { position: relative; isolation: isolate; }
+@media (prefers-reduced-motion: reduce) { .landing-card-float { transition: none !important; } }
+
+.font-khmer { font-family: 'Noto Serif Khmer', 'Noto Sans Khmer', serif; }
+.invitation-page { background: var(--color-ivory); color: var(--color-espresso); }
+.envelope-gate { background: radial-gradient(ellipse at center, #fffdfa 0%, #f1e8dd 100%); }
+.envelope-card { position: relative; display: flex; width: min(88vw, 390px); min-height: 280px; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #d8c4a5; background: linear-gradient(145deg,#fffdf8,#f5ede1); box-shadow: 0 35px 90px rgba(48,40,32,.18); color: var(--color-espresso); cursor: pointer; }
+.envelope-card::before,.envelope-card::after { position: absolute; content: ''; width: 72%; height: 72%; border: 1px solid rgba(167,131,90,.2); transform: rotate(45deg); }
+.envelope-card::after { width: 58%; height: 58%; }
+.envelope-monogram { z-index: 1; font: 500 42px 'Playfair Display',serif; }
+.envelope-monogram i { color: var(--color-champagne); font-size: 28px; }
+.envelope-rule { z-index: 1; width: 80px; height: 1px; margin: 15px 0; background: var(--color-accent); }
+.wax-seal { z-index: 2; display: grid; width: 52px; height: 52px; place-items: center; border: 2px solid #e3c9a4; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#c68a83,#873f43 75%); color: #f5e3c4; box-shadow: 0 5px 14px #30282030; }
+.envelope-label,.envelope-open-label { z-index: 1; margin-top: 17px; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+.envelope-open-label { margin-top: 8px; color: var(--color-champagne); font-size: 9px; }
+.envelope-enter-active,.envelope-leave-active { transition: opacity .65s ease, transform .65s ease; }
+.envelope-leave-to { opacity: 0; transform: scale(1.08); }
+.petal { position: absolute; color: #b89b75a8; animation: petal-drift 8s ease-in-out infinite alternate; }
+.petal-one { top: 18%; left: 18%; font-size: 32px; }
+.petal-two { top: 25%; right: 20%; animation-delay: -3s; font-size: 25px; }
+.petal-three { bottom: 18%; right: 24%; animation-delay: -5s; font-size: 29px; }
+@keyframes petal-drift { to { transform: translate3d(12px,-18px,0) rotate(20deg); opacity: .45; } }
+.cinematic-cover { background: #302820 url('../assets/wedding-backdrop.jpg') center 42%/cover no-repeat; }
+.cinematic-shade { position: absolute; inset: 0; background: linear-gradient(180deg,rgba(24,19,17,.26),rgba(24,19,17,.58)); }
+.cover-flower { position: absolute; right: 6%; bottom: 6%; color: #f3dfc0a6; font-size: clamp(80px,16vw,190px); line-height: 1; animation: slow-turn 50s linear infinite; }
+@keyframes slow-turn { to { transform: rotate(360deg); } }
+.scroll-reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
+.story-image { clip-path: inset(0 0 100% 0); transition: clip-path 1s ease; }
+.story-image.is-visible { clip-path: inset(0); }
+.countdown-section { background: #f1e8dd; }
+.countdown-tile { display: flex; min-height: 92px; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #d7c4aa; background: rgba(255,255,255,.6); }
+.countdown-tile strong { font: 500 clamp(22px,5vw,38px) 'Playfair Display',serif; font-variant-numeric: tabular-nums; }
+.countdown-tile span { margin-top: 4px; color: #82776b; font-size: 10px; }
+.event-timeline { position: relative; }
+.event-timeline::before { position: absolute; top: 0; bottom: 0; left: 95px; width: 1px; background: #d8c8b3; content: ''; }
+.event-row { position: relative; display: grid; grid-template-columns: 70px 1fr; gap: 50px; align-items: start; padding: 0 0 30px; }
+.event-time { padding-top: 22px; color: var(--color-champagne); font: 500 16px 'Playfair Display',serif; text-align: right; }
+.event-dot { position: absolute; top: 26px; left: 90px; width: 11px; height: 11px; border: 2px solid var(--color-ivory); border-radius: 50%; background: var(--color-champagne); box-shadow: 0 0 0 1px var(--color-champagne); }
+.event-card { border: 1px solid var(--color-sand); background: #fff; padding: 22px 25px; }
+.venue-art { background: linear-gradient(rgba(48,40,32,.15),rgba(48,40,32,.15)),url('../assets/wedding-backdrop.jpg') center/cover; }
+.photo-grid { display: grid; grid-template-columns: 1.1fr .9fr; grid-template-rows: 190px 190px; gap: 10px; }
+.photo-button { overflow: hidden; padding: 0; border: 0; background: var(--color-sand); cursor: zoom-in; }
+.photo-button:first-child { grid-row: span 2; }
+.photo-button img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease, filter .55s ease; }
+.photo-button:hover img { transform: scale(1.045); filter: saturate(1.08); }
+.wish-card { border: 1px solid var(--color-sand); background: var(--color-ivory); padding: 20px; animation: wish-appear .45s ease both; }
+@keyframes wish-appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.form-control { width: 100%; border: 1px solid var(--color-sand); background: var(--color-ivory); padding: 12px 14px; font: inherit; font-size: 13px; outline: none; }
+.form-control:focus { border-color: var(--color-champagne); }
+.lightbox { position: fixed; z-index: 60; inset: 0; display: flex; align-items: center; justify-content: center; gap: 16px; background: rgba(20,17,15,.94); padding: 55px 18px; animation: wish-appear .2s ease; }
+.lightbox img { max-width: min(78vw,1200px); max-height: 82vh; object-fit: contain; }
+.lightbox button { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; border: 1px solid #ffffff60; border-radius: 50%; background: #ffffff12; color: white; cursor: pointer; }
+.lightbox-close { position: absolute; top: 18px; right: 18px; }
+@media (max-width: 600px) { .event-timeline::before { left: 67px; }.event-row { grid-template-columns: 48px 1fr; gap: 38px; }.event-dot { left: 62px; }.event-card { padding: 18px; }.photo-grid { grid-template-rows: 145px 145px; gap: 7px; }.lightbox { gap: 5px; }.lightbox img { max-width: calc(100vw - 100px); }.lightbox button { width: 38px; height: 38px; } }
+@media (prefers-reduced-motion: reduce) { .petal,.cover-flower { animation: none !important; }.scroll-reveal { opacity: 1; transform: none; transition: none; }.story-image { clip-path: none; transition: none; }.envelope-enter-active,.envelope-leave-active { transition: none; } }
+.spotlight-surface { position: relative; isolation: isolate; }
+.spotlight-surface::after { position: absolute; z-index: 20; inset: 0; border-radius: inherit; background: radial-gradient(260px circle at var(--spotlight-x,50%) var(--spotlight-y,50%),rgba(255,255,255,.16),transparent 70%); content: ''; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+.spotlight-surface:hover::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .spotlight-surface::after { transition: none; } }
+.tooltip-wrap { position: relative; }
+.tooltip-bubble { position: absolute; z-index: 80; bottom: calc(100% + 8px); left: 50%; width: max-content; max-width: 15rem; transform: translate(-50%,4px); border-radius: .375rem; background: var(--color-espresso); padding: .4rem .6rem; color: white; font-size: .7rem; opacity: 0; pointer-events: none; transition: opacity .15s ease,transform .15s ease; }
+.tooltip-wrap:hover .tooltip-bubble,.tooltip-wrap:focus-within .tooltip-bubble { transform: translate(-50%,0); opacity: 1; }
+.material-menu > summary::-webkit-details-marker { display: none; }
+.snackbar-enter-active,.snackbar-leave-active { transition: opacity .2s ease, transform .2s ease; }
+.snackbar-enter-from,.snackbar-leave-to { transform: translateY(8px); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .tooltip-bubble,.snackbar-enter-active,.snackbar-leave-active { transition: none; } }
