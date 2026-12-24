@@ -224,11 +224,11 @@ defineExpose({
   <!-- Keep IFrame mounted so YT.Player stays ready across open/minimize -->
   <div
     v-if="videoId"
-    class="fixed right-3 bottom-3 z-40 transition-all duration-300 sm:right-5 sm:bottom-5"
+    class="fixed"
     :class="
       props.visible && !minimized
-        ? 'w-[260px] rounded-2xl border border-[#E8DCCE] bg-white/95 p-3 shadow-2xl backdrop-blur-md'
-        : 'pointer-events-none size-[200px] overflow-hidden opacity-[0.01]'
+        ? 'right-3 bottom-3 z-40 w-[260px] rounded-2xl border border-[#E8DCCE] bg-white/95 p-3 shadow-2xl backdrop-blur-md sm:right-5 sm:bottom-5'
+        : 'pointer-events-none -top-[9999px] -left-[9999px] -z-10 size-[200px] overflow-hidden opacity-0 [clip-path:inset(50%)]'
     "
   >
     <div v-if="props.visible && !minimized" class="mb-2 flex items-center justify-between gap-2">
@@ -260,7 +260,8 @@ defineExpose({
 
     <div
       ref="ytSlotRef"
-      class="aspect-video w-full overflow-hidden rounded-lg bg-[#29201C]"
+      class="aspect-video w-full overflow-hidden rounded-lg"
+      :class="props.visible && !minimized ? 'bg-[#29201C]' : 'bg-transparent'"
     />
 
     <p v-if="ytFailed && props.visible && !minimized" class="mt-2 text-[10px] text-[#802D32]">
