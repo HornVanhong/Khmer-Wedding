@@ -36,9 +36,9 @@ body { margin: 0; background: var(--color-ivory); }
 .template-card-art::after { background: linear-gradient(180deg, rgba(41,32,28,.1), rgba(41,32,28,.55)); }
 .template-card-luxury::before { background-image: url('../assets/wedding-backdrop.jpg'); }
 .template-card-khmer-traditional::before { background-image: url('../assets/wedding-ceremony.jpg'); }
-.template-card-modern-minimalist::before { background-image: url('../assets/cambodian-couple.jpg'); }
+.template-card-modern-minimalist::before { background-image: url('../assets/modern-minimal-backdrop.jpg'); }
 .template-card-khmer-traditional::after { background: linear-gradient(180deg, rgba(128,45,50,.28), rgba(70,20,24,.72)); }
-.template-card-modern-minimalist::after { background: linear-gradient(180deg, rgba(41,32,28,.05), rgba(41,32,28,.52)); }
+.template-card-modern-minimalist::after { background: linear-gradient(180deg, rgba(41,32,28,.16), rgba(41,32,28,.58)); }
 @media (prefers-reduced-motion: reduce) { .template-card-art::before, .template-card, .template-mini-invite { transition: none !important; } }
 .landing-hero { position: relative; isolation: isolate; }
 @media (prefers-reduced-motion: reduce) { .landing-card-float { transition: none !important; } }
