@@ -1,7 +1,7 @@
 import type { PublicWeddingInvitation } from '@/types/invitation'
 import cambodianCoupleImg from '@/assets/cambodian-couple.jpg'
 import cambodianCoupleStoryImg from '@/assets/cambodian-couple-story.jpg'
-import cambodianCoupleGown1Img from '@/assets/cambodian-couple-gown-1.jpg'
+import cambodianCoupleTuxedoImg from '@/assets/cambodian-couple-tuxedo.jpg'
 import cambodianCoupleChampagneImg from '@/assets/cambodian-couple-champagne.jpg'
 import weddingBackdropImg from '@/assets/wedding-backdrop.jpg'
 import weddingCeremonyImg from '@/assets/wedding-ceremony.jpg'
@@ -65,7 +65,7 @@ export const sampleInvitations: Readonly<Record<string, PublicWeddingInvitation>
       weddingBackdropImg,
       cambodianCoupleStoryImg,
       cambodianCoupleImg,
-      cambodianCoupleGown1Img,
+      cambodianCoupleTuxedoImg,
       cambodianCoupleChampagneImg,
       weddingCeremonyImg,
     ],
@@ -133,7 +133,7 @@ export const sampleInvitations: Readonly<Record<string, PublicWeddingInvitation>
       weddingCeremonyImg,
       cambodianCoupleStoryImg,
       cambodianCoupleImg,
-      cambodianCoupleGown1Img,
+      cambodianCoupleTuxedoImg,
       cambodianCoupleChampagneImg,
       weddingBackdropImg,
     ],
@@ -198,7 +198,7 @@ export const sampleInvitations: Readonly<Record<string, PublicWeddingInvitation>
       },
     ],
     gallery: [
-      cambodianCoupleGown1Img,
+      cambodianCoupleTuxedoImg,
       cambodianCoupleChampagneImg,
       cambodianCoupleStoryImg,
       cambodianCoupleImg,
