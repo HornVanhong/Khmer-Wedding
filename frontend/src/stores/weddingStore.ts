@@ -49,6 +49,7 @@ function hydrateInvitations(stored: Record<string, PublicWeddingInvitation>): Re
         events: current.events.length < def.events.length
           ? [...current.events, ...missingDefaultEvents].sort((a, b) => a.time.localeCompare(b.time))
           : current.events,
+        gallery: def.gallery,
         musicUrl: current.musicUrl || def.musicUrl,
       }
     }

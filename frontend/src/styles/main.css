@@ -81,11 +81,10 @@ body { margin: 0; background: var(--color-ivory); }
 .event-dot { position: absolute; top: 26px; left: 90px; width: 11px; height: 11px; border: 2px solid var(--color-ivory); border-radius: 50%; background: var(--color-champagne); box-shadow: 0 0 0 1px var(--color-champagne); }
 .event-card { border: 1px solid var(--color-sand); background: #fff; padding: 22px 25px; }
 .venue-art { background: linear-gradient(rgba(48,40,32,.15),rgba(48,40,32,.15)),url('../assets/wedding-backdrop.jpg') center/cover; }
-.photo-grid { display: grid; grid-template-columns: 1.1fr .9fr; grid-template-rows: 190px 190px; gap: 10px; }
-.photo-button { overflow: hidden; padding: 0; border: 0; background: var(--color-sand); cursor: zoom-in; }
-.photo-button:first-child { grid-row: span 2; }
-.photo-button img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease, filter .55s ease; }
-.photo-button:hover img { transform: scale(1.045); filter: saturate(1.08); }
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.photo-button { position: relative; aspect-ratio: 4 / 5; overflow: hidden; padding: 0; border: 1px solid var(--color-sand); background: var(--color-sand); box-shadow: 0 12px 32px rgba(41, 32, 28, 0.08); cursor: zoom-in; }
+.photo-button img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; transition: transform .55s ease, filter .55s ease; }
+.photo-button:hover img { transform: scale(1.045); filter: saturate(1.06); }
 .wish-card { border: 1px solid var(--color-sand); background: var(--color-ivory); padding: 20px; animation: wish-appear .45s ease both; }
 @keyframes wish-appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .form-control { width: 100%; border: 1px solid var(--color-sand); background: var(--color-ivory); padding: 12px 14px; font: inherit; font-size: 13px; outline: none; }
@@ -94,7 +93,7 @@ body { margin: 0; background: var(--color-ivory); }
 .lightbox img { max-width: min(78vw,1200px); max-height: 82vh; object-fit: contain; }
 .lightbox button { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; border: 1px solid #ffffff60; border-radius: 50%; background: #ffffff12; color: white; cursor: pointer; }
 .lightbox-close { position: absolute; top: 18px; right: 18px; }
-@media (max-width: 600px) { .event-timeline::before { left: 67px; }.event-row { grid-template-columns: 48px 1fr; gap: 38px; }.event-dot { left: 62px; }.event-card { padding: 18px; }.photo-grid { grid-template-rows: 145px 145px; gap: 7px; }.lightbox { gap: 5px; }.lightbox img { max-width: calc(100vw - 100px); }.lightbox button { width: 38px; height: 38px; } }
+@media (max-width: 640px) { .event-timeline::before { left: 67px; }.event-row { grid-template-columns: 48px 1fr; gap: 38px; }.event-dot { left: 62px; }.event-card { padding: 18px; }.photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }.lightbox { gap: 5px; }.lightbox img { max-width: calc(100vw - 100px); }.lightbox button { width: 38px; height: 38px; } }
 @media (prefers-reduced-motion: reduce) { .petal,.cover-flower { animation: none !important; }.scroll-reveal { opacity: 1; transform: none; transition: none; }.story-image { clip-path: none; transition: none; }.envelope-enter-active,.envelope-leave-active { transition: none; } }
 .spotlight-surface { position: relative; isolation: isolate; }
 .spotlight-surface::after { position: absolute; z-index: 20; inset: 0; border-radius: inherit; background: radial-gradient(260px circle at var(--spotlight-x,50%) var(--spotlight-y,50%),rgba(255,255,255,.16),transparent 70%); content: ''; opacity: 0; pointer-events: none; transition: opacity .25s ease; }

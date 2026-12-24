@@ -174,12 +174,12 @@ const faqs = computed(() =>
         <!-- Right Visual: Cambodian Couple Portrait in Gold Arch + Floating Invite Card Below Faces -->
         <div class="kw-home-hero-art relative mx-auto w-full max-w-[430px] md:col-span-6 lg:col-span-5">
           <div
-            class="relative overflow-hidden rounded-t-[210px] rounded-b-3xl border border-[#DFCEB6] bg-white/90 p-3 shadow-[0_30px_80px_rgba(41,32,28,0.18)] backdrop-blur-sm"
+            class="relative overflow-hidden rounded-t-[150px] rounded-b-3xl border border-[#DFCEB6] bg-white/90 p-3 shadow-[0_30px_80px_rgba(41,32,28,0.18)] backdrop-blur-sm"
           >
-            <div class="relative aspect-[3/4] overflow-hidden rounded-t-[200px] rounded-b-2xl">
+            <div class="relative aspect-[3/4] overflow-hidden rounded-t-[140px] rounded-b-2xl">
               <img
                 :src="cambodianCoupleImg"
-                alt="Cambodian bride and groom in traditional champagne wedding attire"
+                alt="Cambodian bride and groom in traditional gold and champagne wedding attire"
                 class="size-full object-cover object-top"
               />
               <div

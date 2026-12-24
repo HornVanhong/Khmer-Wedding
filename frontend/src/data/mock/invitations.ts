@@ -1,5 +1,8 @@
 import type { PublicWeddingInvitation } from '@/types/invitation'
 import cambodianCoupleImg from '@/assets/cambodian-couple.jpg'
+import cambodianCoupleStoryImg from '@/assets/cambodian-couple-story.jpg'
+import cambodianCoupleGown1Img from '@/assets/cambodian-couple-gown-1.jpg'
+import cambodianCoupleChampagneImg from '@/assets/cambodian-couple-champagne.jpg'
 import weddingBackdropImg from '@/assets/wedding-backdrop.jpg'
 import weddingCeremonyImg from '@/assets/wedding-ceremony.jpg'
 
@@ -58,7 +61,14 @@ export const sampleInvitations: Readonly<Record<string, PublicWeddingInvitation>
         descriptionKm: 'ពិសាអាហារពេលល្ងាច តន្ត្រី និងការអបអរជាមួយគ្នា',
       },
     ],
-    gallery: [weddingBackdropImg, cambodianCoupleImg, weddingCeremonyImg],
+    gallery: [
+      weddingBackdropImg,
+      cambodianCoupleStoryImg,
+      cambodianCoupleImg,
+      cambodianCoupleGown1Img,
+      cambodianCoupleChampagneImg,
+      weddingCeremonyImg,
+    ],
     story:
       'From a chance meeting to a shared home, every small moment brought us here. We cannot wait to begin our next chapter surrounded by the people we love.',
     storyKm:
@@ -119,7 +129,14 @@ export const sampleInvitations: Readonly<Record<string, PublicWeddingInvitation>
         descriptionKm: 'សូមចូលរួមពិសាអាហារ និងរាំកម្សាន្តអបអរសាទរ',
       },
     ],
-    gallery: [weddingCeremonyImg, cambodianCoupleImg, weddingBackdropImg],
+    gallery: [
+      weddingCeremonyImg,
+      cambodianCoupleStoryImg,
+      cambodianCoupleImg,
+      cambodianCoupleGown1Img,
+      cambodianCoupleChampagneImg,
+      weddingBackdropImg,
+    ],
     story:
       'Our families and traditions have shaped the path we share. We are honored to celebrate this new beginning with you.',
     storyKm:
@@ -180,7 +197,14 @@ export const sampleInvitations: Readonly<Record<string, PublicWeddingInvitation>
         descriptionKm: 'អាហារ តន្ត្រី និងការអបអរដ៏រីករាយ',
       },
     ],
-    gallery: [cambodianCoupleImg, weddingBackdropImg, weddingCeremonyImg],
+    gallery: [
+      cambodianCoupleGown1Img,
+      cambodianCoupleChampagneImg,
+      cambodianCoupleStoryImg,
+      cambodianCoupleImg,
+      weddingBackdropImg,
+      weddingCeremonyImg,
+    ],
     story:
       'We found a calm kind of joy in doing ordinary things together. This day is our favorite reason to gather everyone we love.',
     storyKm:
