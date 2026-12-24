@@ -16,7 +16,6 @@ import {
   X,
 } from 'lucide-vue-next'
 import { useLocale } from '@/composables/useLocale'
-import { useWeddingMusic } from '@/composables/useWeddingMusic'
 import { useWeddingStore } from '@/stores/weddingStore'
 import { formatWeddingDate } from '@/utils/dateTime'
 import InvitationLuxury from '@/components/templates/InvitationLuxury.vue'
@@ -25,11 +24,13 @@ import InvitationModern from '@/components/templates/InvitationModern.vue'
 import InvitationRsvp from '@/components/wedding/InvitationRsvp.vue'
 import LanguageSwitcher from '@/components/common/LanguageSwitcher.vue'
 import KhmerFrame, { type KhmerFrameVariant } from '@/components/wedding/KhmerFrame.vue'
+import WeddingMusicPlayer from '@/components/wedding/WeddingMusicPlayer.vue'
 
 const route = useRoute()
 const { locale } = useLocale()
 const isKhmer = computed(() => locale.value === 'km')
-const { isPlaying: isMusicPlaying, start: startMusic, toggle: toggleMusic } = useWeddingMusic()
+const isMusicPlaying = ref(false)
+const musicPlayerRef = ref<InstanceType<typeof WeddingMusicPlayer> | null>(null)
 const weddingStore = useWeddingStore()
 
 const slug = computed(() => String(route.params.slug))
@@ -52,7 +53,7 @@ const selectedFrame = computed<KhmerFrameVariant>({
 
 function openInvitation(): void {
   if (envelopeOpening.value) return
-  startMusic()
+  musicPlayerRef.value?.start()
   const reducedMotion =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -64,6 +65,10 @@ function openInvitation(): void {
   openTimer = setTimeout(() => {
     opened.value = true
   }, 1150)
+}
+
+function toggleMusic(): void {
+  musicPlayerRef.value?.toggle()
 }
 const now = ref(Date.now())
 const activePhoto = ref<number | null>(null)
@@ -789,6 +794,15 @@ onUnmounted(() => {
         <ChevronRight />
       </button>
     </div>
+
+    <!-- YouTube Wedding Song Player (with built-in melody fallback) -->
+    <WeddingMusicPlayer
+      ref="musicPlayerRef"
+      :music-url="invitation.musicUrl"
+      :locale="locale"
+      :visible="opened"
+      @update:playing="isMusicPlaying = $event"
+    />
   </main>
 
   <!-- Not Found State -->

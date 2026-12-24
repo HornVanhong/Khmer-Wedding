@@ -7,8 +7,8 @@ export const sampleInvitations: Readonly<Record<string, PublicWeddingInvitation>
   'sophea-vicheka': {
     slug: 'sophea-vicheka',
     templateKey: 'luxury-champagne',
-    couple: ['Sophea', 'Vicheka'],
-    coupleKm: ['សុភា', 'វិច្ឆិកា'],
+    couple: ['Vanhong', 'Teang'],
+    coupleKm: ['វ៉ាន់ហុង', 'ទៀង'],
     date: '2027-04-18T09:00:00+07:00',
     venue: 'Sofitel Phnom Penh Phokeethra',
     venueKm: 'សូហ្វីតែល ភ្នំពេញ ភូគីត្រា',
@@ -35,6 +35,7 @@ export const sampleInvitations: Readonly<Record<string, PublicWeddingInvitation>
       'From a chance meeting to a shared home, every small moment brought us here. We cannot wait to begin our next chapter surrounded by the people we love.',
     storyKm:
       'ពីការជួបគ្នាដោយចៃដន្យ រហូតដល់ការកសាងគ្រួសាររួមគ្នា រាល់ពេលវេលាបាននាំយើងមកដល់ថ្ងៃនេះ។ យើងទន្ទឹងរង់ចាំចែករំលែកថ្ងៃពិសេសជាមួយមនុស្សជាទីស្រឡាញ់។',
+    musicUrl: 'https://youtu.be/Mn_qLC7_ueA?si=DVzUTHTqqUYFkHwI',
   },
   'dara-sreypov': {
     slug: 'dara-sreypov',
@@ -67,6 +68,7 @@ export const sampleInvitations: Readonly<Record<string, PublicWeddingInvitation>
       'Our families and traditions have shaped the path we share. We are honored to celebrate this new beginning with you.',
     storyKm:
       'គ្រួសារ និងប្រពៃណីបានបង្កើតផ្លូវដែលយើងដើររួមគ្នា។ យើងមានកិត្តិយសដែលបានអបអរការចាប់ផ្តើមថ្មីនេះជាមួយអ្នក។',
+    musicUrl: 'https://youtu.be/VLbyF261xqE?si=UwrcVIWIDdfmc2yB',
   },
   'mina-jonathan': {
     slug: 'mina-jonathan',
@@ -99,5 +101,6 @@ export const sampleInvitations: Readonly<Record<string, PublicWeddingInvitation>
       'We found a calm kind of joy in doing ordinary things together. This day is our favorite reason to gather everyone we love.',
     storyKm:
       'យើងបានរកឃើញសេចក្ដីរីករាយក្នុងការធ្វើរឿងធម្មតាជាមួយគ្នា។ ថ្ងៃនេះជាឱកាសដ៏ល្អក្នុងការជួបជុំមនុស្សដែលយើងស្រឡាញ់។',
+    musicUrl: 'https://youtu.be/7IStQUEhSR0?si=pgvZjyRJ7hWqEpVP',
   },
 }

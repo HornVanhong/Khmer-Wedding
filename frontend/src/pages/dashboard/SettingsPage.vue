@@ -12,7 +12,7 @@ const weddingStore = useWeddingStore()
 const { locale } = useLocale()
 const isKhmer = computed(() => locale.value === 'km')
 
-const displayName = ref(authStore.user?.name ?? 'Sophea & Vicheka')
+const displayName = ref(authStore.user?.name ?? 'Vanhong & Teang')
 const savedMessage = ref('')
 
 function saveProfile(): void {

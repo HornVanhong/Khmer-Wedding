@@ -101,7 +101,7 @@ function submit(): void {
             v-model="fullName"
             type="text"
             autocomplete="name"
-            :placeholder="isKhmer ? 'សុភា & វិច្ឆិកា' : 'Sophea & Vicheka'"
+            :placeholder="isKhmer ? 'វ៉ាន់ហុង & ទៀង' : 'Vanhong & Teang'"
             :aria-invalid="Boolean(nameError)"
             class="w-full rounded-lg border bg-[#F8F4EC]/40 py-3 pr-4 pl-10 text-sm text-[#29201C] placeholder:text-[#9B7771]/70 outline-none transition focus:bg-white focus:ring-3"
             :class="

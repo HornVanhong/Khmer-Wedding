@@ -120,7 +120,7 @@ const faqs = computed(() =>
                     {{ kh ? 'សិរីសួស្តី អាពាហ៍ពិពាហ៍' : 'WITH LOVE & BLESSINGS' }}
                   </p>
                   <h2 class="mt-1 font-display text-xl leading-tight text-[#29201C]">
-                    {{ kh ? 'សុភា & វិច្ឆិកា' : 'Sophea & Vicheka' }}
+                    {{ kh ? 'វ៉ាន់ហុង & ទៀង' : 'Vanhong & Teang' }}
                   </h2>
                   <p class="mt-1 flex items-center justify-center gap-1.5 text-[10px] text-[#6B5F59]">
                     <span>{{ kh ? '១៨ មេសា ២០២៧' : '18 April 2027' }}</span>
@@ -271,7 +271,9 @@ const faqs = computed(() =>
               : 'Our invitation felt personal, elegant, and so easy to share with everyone we love.'
           }}”
         </blockquote>
-        <p class="mt-5 text-xs font-medium text-[#6B5F59]">Sophea &amp; Vicheka · Phnom Penh</p>
+        <p class="mt-5 text-xs font-medium text-[#6B5F59]">
+          {{ kh ? 'វ៉ាន់ហុង & ទៀង · ភ្នំពេញ' : 'Vanhong & Teang · Phnom Penh' }}
+        </p>
       </div>
     </section>
 

@@ -618,6 +618,19 @@ watch(
               </button>
             </div>
           </div>
+
+          <div class="space-y-2 border-t border-[#E8DCCE] pt-4">
+            <label class="block text-xs font-medium text-[#29201C]">
+              {{ isKhmer ? 'ចម្រៀងអាពាហ៍ពិពាហ៍ (YouTube URL)' : 'Wedding Song (YouTube URL)' }}
+              <input
+                :value="invitation.musicUrl ?? ''"
+                type="url"
+                placeholder="https://youtu.be/Mn_qLC7_ueA"
+                class="mt-1.5 w-full rounded-lg border border-[#E8DCCE] bg-[#F8F4EC]/40 px-3 py-2 text-xs outline-none focus:border-[#B18B5E] focus:bg-white"
+                @input="patchInvitation({ musicUrl: ($event.target as HTMLInputElement).value })"
+              />
+            </label>
+          </div>
         </div>
 
         <!-- 6. RSVP Settings -->

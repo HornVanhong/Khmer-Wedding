@@ -21,7 +21,7 @@ export const useAuthStore = defineStore('auth', () => {
       const parsed = JSON.parse(raw) as Partial<DemoUser>
       if (typeof parsed.email === 'string' && parsed.email.trim()) {
         return {
-          name: typeof parsed.name === 'string' && parsed.name.trim() ? parsed.name : 'Sophea & Vicheka',
+          name: typeof parsed.name === 'string' && parsed.name.trim() ? parsed.name : 'Vanhong & Teang',
           email: parsed.email,
         }
       }
@@ -35,7 +35,7 @@ export const useAuthStore = defineStore('auth', () => {
     const cleanEmail = email.trim() || 'sophea.vicheka@example.com'
     const displayName =
       name?.trim() ||
-      (cleanEmail.toLowerCase().startsWith('sophea') ? 'Sophea & Vicheka' : cleanEmail.split('@')[0] || 'Couple Workspace')
+      (cleanEmail.toLowerCase().startsWith('sophea') ? 'Vanhong & Teang' : cleanEmail.split('@')[0] || 'Couple Workspace')
     user.value = { name: displayName, email: cleanEmail }
     if (typeof window !== 'undefined') {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(user.value))

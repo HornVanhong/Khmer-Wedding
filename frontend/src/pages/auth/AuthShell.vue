@@ -93,7 +93,7 @@ const highlights = computed(() =>
               class="mt-3 font-display text-2xl text-[#F8F4EC]"
               :class="isKhmer ? 'leading-[1.55]' : 'leading-snug'"
             >
-              {{ isKhmer ? 'សុភា & វិច្ឆិកា' : 'Sophea & Vicheka' }}
+              {{ isKhmer ? 'វ៉ាន់ហុង & ទៀង' : 'Vanhong & Teang' }}
             </p>
             <p class="mt-1.5 text-xs text-[#E8DCCE]/75">
               {{ isKhmer ? 'ថ្ងៃសៅរ៍ ទី១៨ ខែមេសា ឆ្នាំ២០២៧ · ភ្នំពេញ' : 'Saturday, 18 April 2027 · Phnom Penh' }}

@@ -6,9 +6,9 @@ import type { Wedding, WeddingActivity } from '@/types/wedding'
 import type { PublicWeddingInvitation } from '@/types/invitation'
 import type { KhmerFrameVariant } from '@/components/wedding/KhmerFrame.vue'
 
-const WEDDINGS_KEY = 'kw_demo_weddings_v1'
-const INVITATIONS_KEY = 'kw_demo_invitations_v1'
-const FRAMES_KEY = 'kw_demo_frames_v1'
+const WEDDINGS_KEY = 'kw_demo_weddings_v4'
+const INVITATIONS_KEY = 'kw_demo_invitations_v4'
+const FRAMES_KEY = 'kw_demo_frames_v4'
 
 function loadJson<T>(key: string, fallback: T): T {
   if (typeof window === 'undefined') return fallback
@@ -34,10 +34,25 @@ function cloneDefaultInvitations(): Record<string, PublicWeddingInvitation> {
   return JSON.parse(JSON.stringify(sampleInvitations)) as Record<string, PublicWeddingInvitation>
 }
 
+function hydrateInvitations(stored: Record<string, PublicWeddingInvitation>): Record<string, PublicWeddingInvitation> {
+  const defaults = cloneDefaultInvitations()
+  const result: Record<string, PublicWeddingInvitation> = { ...stored }
+  for (const [slug, def] of Object.entries(defaults)) {
+    if (!result[slug]) {
+      result[slug] = def
+    } else if (!result[slug]!.musicUrl && def.musicUrl) {
+      result[slug] = { ...result[slug]!, musicUrl: def.musicUrl }
+    }
+  }
+  return result
+}
+
 export const useWeddingStore = defineStore('weddings', () => {
   const weddings = ref<Wedding[]>(loadJson<Wedding[]>(WEDDINGS_KEY, [...mockWeddings]))
   const invitations = ref<Record<string, PublicWeddingInvitation>>(
-    loadJson<Record<string, PublicWeddingInvitation>>(INVITATIONS_KEY, cloneDefaultInvitations()),
+    hydrateInvitations(
+      loadJson<Record<string, PublicWeddingInvitation>>(INVITATIONS_KEY, cloneDefaultInvitations()),
+    ),
   )
   const frames = ref<Record<string, KhmerFrameVariant>>(
     loadJson<Record<string, KhmerFrameVariant>>(FRAMES_KEY, {
