@@ -275,31 +275,31 @@ defineExpose({
   <!-- Compact Floating Expand Pill when invitation is open & player is minimized -->
   <div
     v-if="props.visible && minimized"
-    class="fixed right-3 bottom-3 z-40 flex items-center gap-1.5 sm:right-5 sm:bottom-5"
+    class="fixed right-2.5 bottom-2.5 z-40 flex items-center gap-1 sm:right-5 sm:bottom-5 sm:gap-1.5"
   >
     <button
       type="button"
-      class="inline-flex items-center gap-2 rounded-full border border-[#E8DCCE] bg-white/95 px-3.5 py-2 text-xs font-medium text-[#29201C] shadow-lg backdrop-blur-md transition hover:border-[#B18B5E]"
+      class="inline-flex items-center gap-1.5 rounded-full border border-[#E8DCCE] bg-white/95 px-3 py-1.5 text-[11px] font-medium text-[#29201C] shadow-lg backdrop-blur-md transition hover:border-[#B18B5E] sm:px-3.5 sm:py-2 sm:text-xs"
       @click="toggle"
     >
-      <Music v-if="isPlaying" :size="14" class="animate-pulse text-[#B18B5E]" />
-      <VolumeX v-else :size="14" class="text-[#9B7771]" />
+      <Music v-if="isPlaying" :size="13" class="animate-pulse text-[#B18B5E]" />
+      <VolumeX v-else :size="13" class="text-[#9B7771]" />
       <span>
         {{
           isPlaying
             ? isKhmer
-              ? 'កំពុងចាក់ចម្រៀង'
-              : 'Playing Song'
+              ? 'កំពុងចាក់'
+              : 'Playing'
             : isKhmer
-              ? 'ចាក់ចម្រៀង'
-              : 'Play Song'
+              ? 'ចាក់ភ្លេង'
+              : 'Play'
         }}
       </span>
     </button>
     <button
       v-if="videoId"
       type="button"
-      class="grid size-8 place-items-center rounded-full border border-[#E8DCCE] bg-white/95 text-[10px] font-medium text-[#6B5F59] shadow-lg backdrop-blur-md hover:border-[#B18B5E]"
+      class="grid size-7 place-items-center rounded-full border border-[#E8DCCE] bg-white/95 text-[10px] font-medium text-[#6B5F59] shadow-lg backdrop-blur-md hover:border-[#B18B5E] sm:size-8"
       :aria-label="isKhmer ? 'បង្ហាញកម្មវិធីចាក់ចម្រៀង' : 'Show YouTube player'"
       @click="minimized = false"
     >

@@ -23,7 +23,7 @@ const isKhmer = computed(() => locale.value === 'km')
   <article class="bg-[#F8F4EC] text-[#29201C]" :lang="locale">
     <!-- Hero Section: Luxury Photographic Backdrop + Framed Editorial Card -->
     <section
-      class="relative flex min-h-[82vh] items-center justify-center overflow-hidden px-4 py-16 sm:px-8 sm:py-24"
+      class="relative flex min-h-[78vh] items-center justify-center overflow-hidden px-3.5 pt-8 pb-16 @xl:px-8 @xl:py-24"
     >
       <div
         aria-hidden="true"
@@ -42,36 +42,36 @@ const isKhmer = computed(() => locale.value === 'km')
         :variant="props.frameVariant"
         tone="champagne"
         surface="ivory"
-        class="relative z-10 w-full max-w-2xl rounded-xl bg-[#F8F4EC]/95 px-7 py-14 text-center shadow-[0_32px_90px_rgba(20,14,10,0.38)] backdrop-blur-md @xl:px-14 @xl:py-16"
+        class="relative z-10 w-full max-w-2xl rounded-xl bg-[#F8F4EC]/95 px-5 py-11 text-center shadow-[0_32px_90px_rgba(20,14,10,0.38)] backdrop-blur-md @xl:px-14 @xl:py-16"
       >
         <p
-          class="mt-2 text-xs font-medium text-[#B18B5E]"
+          class="mt-1 text-[11px] font-medium text-[#B18B5E] @xl:text-xs"
           :class="isKhmer ? 'leading-relaxed' : 'uppercase tracking-[0.26em]'"
         >
           {{ isKhmer ? 'ដោយមានការគាំទ្រពីមាតាបិតាទាំងសងខាង' : 'TOGETHER WITH OUR FAMILIES' }}
         </p>
 
         <p
-          class="mt-3 text-sm text-[#6B5F59]"
+          class="mt-2.5 text-xs text-[#6B5F59] @xl:text-sm"
           :class="isKhmer ? 'leading-[1.75]' : 'tracking-wide'"
         >
           {{
             isKhmer
-              ? 'សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយសចូលរួមក្នុងពិធីមង្គលការរបស់'
+              ? 'សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយសចូលរួមក្នុងពិធីមង្គលការ'
               : 'Joyfully invite you to celebrate the wedding of'
           }}
         </p>
 
-        <!-- Couple Names -->
+        <!-- Couple Names (Compact Inline on Mobile for Clean Framing) -->
         <h1
-          class="mt-6 font-display text-3xl font-medium text-[#29201C] @xl:text-5xl @2xl:text-6xl"
+          class="mt-5 font-display text-3xl font-medium text-[#29201C] @xl:mt-6 @xl:text-5xl @2xl:text-6xl"
           :class="isKhmer ? 'leading-[1.45]' : 'leading-[1.12]'"
         >
-          <span class="block @xl:inline">
+          <span>
             {{ isKhmer ? props.invitation.coupleKm[0] : props.invitation.couple[0] }}
           </span>
           <span class="mx-2 inline-block font-display italic text-[#B18B5E]"> &amp; </span>
-          <span class="block @xl:inline">
+          <span>
             {{ isKhmer ? props.invitation.coupleKm[1] : props.invitation.couple[1] }}
           </span>
         </h1>

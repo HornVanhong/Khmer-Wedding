@@ -473,18 +473,18 @@ onUnmounted(() => {
       </div>
     </header>
 
-    <!-- Khmer Frame Style Bar -->
-    <div class="border-b border-[#E8DCCE] bg-white/80 px-4 py-2">
-      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
-        <span class="text-[11px] font-medium text-[#6B5F59]">
-          {{ isKhmer ? 'ស៊ុមក្បាច់ខ្មែរ៖' : 'Khmer Frame:' }}
+    <!-- Khmer Frame Style Bar (Single Scrollable Strip on Mobile) -->
+    <div class="border-b border-[#E8DCCE] bg-white/85 px-4 py-2">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-2.5">
+        <span class="shrink-0 text-[11px] font-medium text-[#6B5F59]">
+          {{ isKhmer ? 'ស៊ុមខ្មែរ៖' : 'Frame:' }}
         </span>
-        <div class="flex flex-wrap gap-1.5">
+        <div class="flex items-center gap-1.5 overflow-x-auto py-0.5">
           <button
             v-for="frame in frameOptions"
             :key="frame.id"
             type="button"
-            class="rounded-full border px-3 py-1 text-[11px] transition"
+            class="shrink-0 rounded-full border px-3 py-1 text-[11px] transition"
             :class="
               selectedFrame === frame.id
                 ? 'border-[#B18B5E] bg-[#29201C] text-white'

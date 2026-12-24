@@ -6,9 +6,9 @@ import type { Wedding, WeddingActivity } from '@/types/wedding'
 import type { PublicWeddingInvitation } from '@/types/invitation'
 import type { KhmerFrameVariant } from '@/components/wedding/KhmerFrame.vue'
 
-const WEDDINGS_KEY = 'kw_demo_weddings_v4'
-const INVITATIONS_KEY = 'kw_demo_invitations_v4'
-const FRAMES_KEY = 'kw_demo_frames_v4'
+const WEDDINGS_KEY = 'kw_demo_weddings_v5'
+const INVITATIONS_KEY = 'kw_demo_invitations_v5'
+const FRAMES_KEY = 'kw_demo_frames_v5'
 
 function loadJson<T>(key: string, fallback: T): T {
   if (typeof window === 'undefined') return fallback

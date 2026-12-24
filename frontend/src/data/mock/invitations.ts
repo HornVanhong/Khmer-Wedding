@@ -40,8 +40,8 @@ export const sampleInvitations: Readonly<Record<string, PublicWeddingInvitation>
   'dara-sreypov': {
     slug: 'dara-sreypov',
     templateKey: 'khmer-classic',
-    couple: ['Dara', 'Sreypov'],
-    coupleKm: ['ដារ៉ា', 'ស្រីពៅ'],
+    couple: ['Vanhong', 'Teang'],
+    coupleKm: ['វ៉ាន់ហុង', 'ទៀង'],
     date: '2027-11-06T08:00:00+07:00',
     venue: 'Raffles Hotel Le Royal',
     venueKm: 'សណ្ឋាគារ រ៉ាហ្វល ឡឺ រ៉ូយ៉ាល់',
@@ -73,8 +73,8 @@ export const sampleInvitations: Readonly<Record<string, PublicWeddingInvitation>
   'mina-jonathan': {
     slug: 'mina-jonathan',
     templateKey: 'modern-minimal',
-    couple: ['Mina', 'Jonathan'],
-    coupleKm: ['មីណា', 'ចូណាថាន'],
+    couple: ['Vanhong', 'Teang'],
+    coupleKm: ['វ៉ាន់ហុង', 'ទៀង'],
     date: '2027-09-25T16:00:00+07:00',
     venue: 'The Plantation Urban Resort',
     venueKm: 'ដឹ ផ្លេនថេសិន អឺប៊ែន រីសត',

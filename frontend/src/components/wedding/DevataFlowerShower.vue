@@ -112,24 +112,24 @@ watch(
         class="kw-devata-glow absolute -top-10 left-1/2 h-64 w-[min(96vw,780px)] -translate-x-1/2 rounded-full bg-radial from-[#F7E8C6]/45 via-[#D2AE70]/15 to-transparent blur-2xl"
       />
 
-      <!-- Blessing Ribbon -->
-      <div class="kw-blessing-pill fixed top-16 left-1/2 z-20 -translate-x-1/2 sm:top-20">
+      <!-- Blessing Ribbon (Compact & Centered on Mobile, Zero Overflow) -->
+      <div class="kw-blessing-pill fixed top-[62px] left-1/2 z-20 w-max max-w-[92vw] -translate-x-1/2 sm:top-20">
         <div
-          class="rounded-full border border-[#D2AE70]/80 bg-[#29201C]/88 px-4 py-1.5 text-center shadow-lg backdrop-blur-md"
+          class="rounded-full border border-[#D2AE70]/80 bg-[#29201C]/88 px-3.5 py-1 text-center shadow-lg backdrop-blur-md sm:px-4 sm:py-1.5"
         >
-          <p class="whitespace-nowrap text-[11px] font-medium text-[#F7E8C6] sm:text-xs">
-            {{ isKhmer ? 'សិរីសួស្តី អាពាហ៍ពិពាហ៍ · ទេវតាហោះប្រទានពរជ័យ' : 'Flying Celestial Wedding Blessings' }}
+          <p class="text-[11px] font-medium text-[#F7E8C6] sm:text-xs">
+            {{ isKhmer ? 'សិរីសួស្តី អាពាហ៍ពិពាហ៍ · ពរជ័យទេវតា' : 'Celestial Wedding Blessings' }}
           </p>
         </div>
       </div>
 
-      <!-- LEFT FLYING KHMER DEVATA (ទេវតាហោះខាងឆ្វេង) -->
-      <div class="kw-devata-fly-left fixed top-12 left-0 sm:top-14 sm:left-4">
+      <!-- LEFT FLYING KHMER DEVATA (Positioned Below Header & Pill on Mobile) -->
+      <div class="kw-devata-fly-left fixed top-24 left-0 sm:top-16 sm:left-4">
         <div class="kw-devata-bob">
           <svg
             viewBox="0 0 260 200"
             fill="none"
-            class="h-32 w-44 drop-shadow-[0_14px_26px_rgba(41,32,28,0.3)] sm:h-44 sm:w-60 md:h-48 md:w-68"
+            class="h-24 w-32 drop-shadow-[0_14px_26px_rgba(41,32,28,0.3)] sm:h-44 sm:w-60 md:h-48 md:w-68"
           >
             <defs>
               <linearGradient id="kwFlyGoldL" x1="0" y1="0" x2="1" y2="1">
@@ -221,13 +221,13 @@ watch(
         </div>
       </div>
 
-      <!-- RIGHT FLYING KHMER DEVATA (ទេវតាហោះខាងស្តាំ) -->
-      <div class="kw-devata-fly-right fixed top-12 right-0 sm:top-14 sm:right-4">
+      <!-- RIGHT FLYING KHMER DEVATA (Positioned Below Header & Pill on Mobile) -->
+      <div class="kw-devata-fly-right fixed top-24 right-0 sm:top-16 sm:right-4">
         <div class="kw-devata-bob-delayed">
           <svg
             viewBox="0 0 260 200"
             fill="none"
-            class="h-32 w-44 -scale-x-100 drop-shadow-[0_14px_26px_rgba(41,32,28,0.3)] sm:h-44 sm:w-60 md:h-48 md:w-68"
+            class="h-24 w-32 -scale-x-100 drop-shadow-[0_14px_26px_rgba(41,32,28,0.3)] sm:h-44 sm:w-60 md:h-48 md:w-68"
           >
             <defs>
               <linearGradient id="kwFlyGoldR" x1="0" y1="0" x2="1" y2="1">

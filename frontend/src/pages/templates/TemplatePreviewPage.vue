@@ -16,6 +16,7 @@ import {
 import { useRoute } from 'vue-router'
 import type { TemplateKey } from '@/types/template'
 import { useTemplateStore } from '@/stores/templateStore'
+import { useWeddingStore } from '@/stores/weddingStore'
 import { sampleInvitations } from '@/data/mock/invitations'
 import { useLocale } from '@/composables/useLocale'
 import { formatWeddingDate } from '@/utils/dateTime'
@@ -28,6 +29,7 @@ import type { KhmerFrameVariant } from '@/components/wedding/KhmerFrame.vue'
 
 const route = useRoute()
 const store = useTemplateStore()
+const weddingStore = useWeddingStore()
 const { locale } = useLocale()
 const isKhmer = computed(() => locale.value === 'km')
 
@@ -47,7 +49,12 @@ const sampleSlug = computed(() => {
   return 'sophea-vicheka'
 })
 
-const invitation = computed(() => sampleInvitations[sampleSlug.value] ?? sampleInvitations['sophea-vicheka'])
+const invitation = computed(
+  () =>
+    weddingStore.getInvitationBySlug(sampleSlug.value) ??
+    sampleInvitations[sampleSlug.value] ??
+    sampleInvitations['sophea-vicheka'],
+)
 
 const activeTemplateComponent = computed(() => {
   if (template.value?.key === 'khmer-classic') return InvitationKhmerClassic
