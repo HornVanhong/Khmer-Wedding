@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   ArrowLeft,
   CalendarDays,
@@ -10,8 +12,10 @@ import {
   ExternalLink,
   Heart,
   MapPin,
+  MoonStar,
   Music,
   Sparkles,
+  Sun,
   VolumeX,
   X,
 } from 'lucide-vue-next'
@@ -34,6 +38,14 @@ const isKhmer = computed(() => locale.value === 'km')
 const isMusicPlaying = ref(false)
 const musicPlayerRef = ref<InstanceType<typeof WeddingMusicPlayer> | null>(null)
 const weddingStore = useWeddingStore()
+const pageRootRef = ref<HTMLElement | null>(null)
+const envelopeBtnRef = ref<HTMLElement | null>(null)
+const envelopeFlapRef = ref<HTMLElement | null>(null)
+const envelopeWaxRef = ref<HTMLElement | null>(null)
+const envelopeLetterRef = ref<HTMLElement | null>(null)
+const scheduleSection = ref<HTMLElement | null>(null)
+let gsapContext: gsap.Context | undefined
+let envelopeFloatTween: gsap.core.Tween | undefined
 
 const slug = computed(() => String(route.params.slug))
 const invitation = computed(() => weddingStore.getInvitationBySlug(slug.value))
@@ -59,31 +71,156 @@ const selectedFrame = computed<KhmerFrameVariant>({
   set: (variant) => weddingStore.setFrameForSlug(slug.value, variant),
 })
 
+function initScrollAnimations(): void {
+  if (!pageRootRef.value) return
+  gsapContext?.revert()
+  gsap.registerPlugin(ScrollTrigger)
+
+  gsapContext = gsap.context(() => {
+    const revealEach = (
+      selector: string,
+      fromVars: gsap.TweenVars,
+      duration = 0.65,
+      start = 'top 85%',
+      end = 'bottom 10%',
+    ): void => {
+      const els = pageRootRef.value?.querySelectorAll<HTMLElement>(selector)
+      if (!els?.length) return
+      els.forEach((el, idx) => {
+        gsap.fromTo(
+          el,
+          { autoAlpha: 0, ...fromVars },
+          {
+            autoAlpha: 1,
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration,
+            delay: (idx % 3) * 0.06,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: el,
+              start,
+              end,
+              toggleActions: 'play reverse play reverse',
+            },
+          },
+        )
+      })
+    }
+
+    revealEach('.kw-story-media', { y: 34, scale: 0.96 }, 0.72, 'top 86%', 'bottom 12%')
+    revealEach('.kw-story-body', { y: 34 }, 0.72, 'top 84%', 'bottom 12%')
+
+    revealEach('.kw-countdown-heading', { y: 24 }, 0.6, 'top 86%', 'bottom 10%')
+    const countdownTiles = pageRootRef.value?.querySelectorAll<HTMLElement>('.kw-countdown-tile')
+    if (countdownTiles?.length) {
+      gsap.fromTo(
+        countdownTiles,
+        { autoAlpha: 0, y: 28, scale: 0.93 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.55,
+          stagger: 0.09,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '#countdown',
+            start: 'top 84%',
+            end: 'bottom 12%',
+            toggleActions: 'play reverse play reverse',
+          },
+        },
+      )
+    }
+
+    revealEach('.schedule-heading', { y: 24 }, 0.65, 'top 86%', 'bottom 10%')
+    const cards = scheduleSection.value?.querySelectorAll<HTMLElement>('.schedule-card')
+    if (cards?.length) {
+      cards.forEach((card, idx) => {
+        gsap.fromTo(
+          card,
+          { autoAlpha: 0, y: 34, scale: 0.97 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.65,
+            delay: (idx % 2) * 0.08,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 86%',
+              end: 'bottom 10%',
+              toggleActions: 'play reverse play reverse',
+            },
+          },
+        )
+      })
+    }
+
+    revealEach('.kw-venue-copy', { x: -26, y: 14 }, 0.7, 'top 84%', 'bottom 12%')
+    revealEach('.kw-venue-art', { x: 26, scale: 0.95 }, 0.72, 'top 84%', 'bottom 12%')
+
+    revealEach('.kw-gallery-heading', { y: 24 }, 0.65, 'top 86%', 'bottom 10%')
+    revealEach('.photo-button', { y: 28, scale: 0.94 }, 0.65, 'top 88%', 'bottom 10%')
+
+    revealEach('.kw-wishes-heading', { y: 24 }, 0.65, 'top 86%', 'bottom 10%')
+    revealEach('.kw-wish-card', { y: 26 }, 0.6, 'top 88%', 'bottom 8%')
+    revealEach('.kw-wish-form', { y: 26 }, 0.65, 'top 88%', 'bottom 8%')
+
+    revealEach('#rsvp', { y: 32 }, 0.7, 'top 85%', 'bottom 10%')
+    revealEach('.kw-invite-footer', { y: 24 }, 0.65, 'top 92%', 'bottom 0%')
+  }, pageRootRef.value)
+
+  ScrollTrigger.refresh()
+}
+
 function openInvitation(): void {
   if (envelopeOpening.value) return
   musicPlayerRef.value?.start()
   envelopeOpening.value = true
+  envelopeFloatTween?.kill()
 
-  // 1. Let 3D envelope open & letter rise first, then gracefully draw in closed curtains
+  const envTl = gsap.timeline()
+  if (envelopeWaxRef.value) {
+    envTl.to(envelopeWaxRef.value, { y: -12, scale: 0.8, autoAlpha: 0, duration: 0.35, ease: 'power2.out' }, 0)
+  }
+  if (envelopeFlapRef.value) {
+    envTl.to(
+      envelopeFlapRef.value,
+      { rotationX: 175, zIndex: 5, duration: 0.72, ease: 'power3.inOut', transformOrigin: 'top center' },
+      0.08,
+    )
+  }
+  if (envelopeLetterRef.value) {
+    envTl.fromTo(
+      envelopeLetterRef.value,
+      { y: 16, scale: 0.95, autoAlpha: 0 },
+      { y: -108, scale: 1.02, autoAlpha: 1, zIndex: 25, duration: 0.85, ease: 'power3.out' },
+      0.32,
+    )
+  }
+
   curtainStartTimer = setTimeout(() => {
     showCurtain.value = true
     curtainOpen.value = false
   }, 1050)
 
-  // 2. Reveal underlying invitation behind closed curtains, pause briefly, then slowly part curtains
-  openTimer = setTimeout(() => {
+  openTimer = setTimeout(async () => {
     opened.value = true
+    await nextTick()
+    initScrollAnimations()
     setTimeout(() => {
       curtainOpen.value = true
     }, 180)
   }, 1550)
 
-  // 3. Flying Devatas soar out gracefully while curtains are parting
   devataTimer = setTimeout(() => {
     showDevataShower.value = true
   }, 2450)
 
-  // 4. Clean up curtain overlay after slow 2.6s parting completes
   curtainEndTimer = setTimeout(() => {
     showCurtain.value = false
   }, 4600)
@@ -108,6 +245,18 @@ const wishes = ref([
     message: 'សូមជូនពរគូស្វាមីភរិយាថ្មីមានសុភមង្គល និងសុខដុមរមនាជារៀងរហូត។',
   },
 ])
+
+function isEveningEvent(time: string): boolean {
+  const hour = Number.parseInt(time.split(':')[0] ?? '0', 10)
+  return !Number.isNaN(hour) && hour >= 16
+}
+
+function getPeriodLabel(time: string): string {
+  if (isEveningEvent(time)) return isKhmer.value ? 'ពេលល្ងាច' : 'Evening'
+  const hour = Number.parseInt(time.split(':')[0] ?? '0', 10)
+  if (!Number.isNaN(hour) && hour >= 12) return isKhmer.value ? 'ពេលថ្ងៃត្រង់' : 'Afternoon'
+  return isKhmer.value ? 'ពេលព្រឹក' : 'Morning'
+}
 
 const countdown = computed(() => {
   if (!invitation.value) return { days: 0, hours: 0, minutes: 0, seconds: 0 }
@@ -161,6 +310,16 @@ onMounted(() => {
     now.value = Date.now()
   }, 1000)
   window.addEventListener('keydown', onKeydown)
+
+  if (envelopeBtnRef.value) {
+    envelopeFloatTween = gsap.to(envelopeBtnRef.value, {
+      y: -8,
+      duration: 2.3,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut',
+    })
+  }
 })
 
 onUnmounted(() => {
@@ -169,12 +328,14 @@ onUnmounted(() => {
   if (curtainStartTimer) clearTimeout(curtainStartTimer)
   if (curtainEndTimer) clearTimeout(curtainEndTimer)
   if (devataTimer) clearTimeout(devataTimer)
+  envelopeFloatTween?.kill()
+  gsapContext?.revert()
   window.removeEventListener('keydown', onKeydown)
 })
 </script>
 
 <template>
-  <main v-if="invitation" class="@container invitation-page min-h-screen overflow-x-hidden bg-[#F8F4EC]" :lang="locale">
+  <main v-if="invitation" ref="pageRootRef" class="@container invitation-page min-h-screen overflow-x-hidden bg-[#F8F4EC]" :lang="locale">
     <!-- Luxury Envelope Gate -->
     <Transition name="envelope">
       <div
@@ -198,9 +359,9 @@ onUnmounted(() => {
         <!-- Luxury Tall Portrait Cambodian Wedding Envelope -->
         <div class="flex flex-col items-center pt-10 sm:pt-6">
           <button
+            ref="envelopeBtnRef"
             type="button"
             class="kw-envelope-stage group relative h-[450px] w-[min(88vw,346px)] cursor-pointer text-left focus:outline-none sm:h-[485px]"
-            :class="{ 'is-opening': envelopeOpening }"
             @click="openInvitation"
           >
             <!-- 1. Back Interior (Gold-Lined Pocket Inside) -->
@@ -213,8 +374,8 @@ onUnmounted(() => {
               "
             />
 
-            <!-- 2. Inner Invitation Card (Concealed Until Flap Opens, Then Slides Up Smoothly) -->
-            <div class="kw-envelope-letter pointer-events-none absolute inset-x-4 top-5 bottom-5">
+            <!-- 2. Inner Invitation Card (Concealed Until Flap Opens, Then Slides Up Smoothly via GSAP) -->
+            <div ref="envelopeLetterRef" class="pointer-events-none absolute inset-x-4 top-5 bottom-5 z-10 opacity-0">
               <KhmerFrame
                 :variant="selectedFrame"
                 :tone="invitation.templateKey === 'khmer-classic' ? 'gold' : 'champagne'"
@@ -314,8 +475,8 @@ onUnmounted(() => {
               </div>
             </div>
 
-            <!-- 4. Sculpted Curved Top Envelope Flap (Flips Open in 3D) -->
-            <div class="kw-envelope-flap pointer-events-none absolute inset-x-0 top-0 h-[210px]">
+            <!-- 4. Sculpted Curved Top Envelope Flap (Flips Open in 3D via GSAP) -->
+            <div ref="envelopeFlapRef" class="pointer-events-none absolute inset-x-0 top-0 z-30 h-[210px]">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 346 210"
@@ -338,7 +499,7 @@ onUnmounted(() => {
               </svg>
 
               <!-- Monogram & Sculpted Wax Seal on Top Flap -->
-              <div class="kw-wax-pin absolute inset-x-0 top-9 flex flex-col items-center">
+              <div ref="envelopeWaxRef" class="absolute inset-x-0 top-9 flex flex-col items-center">
                 <span
                   class="text-[10px]"
                   :class="[
@@ -512,10 +673,10 @@ onUnmounted(() => {
     />
 
     <!-- Countdown Section -->
-    <section class="border-y border-[#E8DCCE] bg-[#F1E8DD] px-5 py-16 text-center sm:py-20">
+    <section id="countdown" class="border-y border-[#E8DCCE] bg-[#F1E8DD] px-5 py-16 text-center sm:py-20">
       <div class="mx-auto max-w-3xl">
         <p
-          class="text-[11px] font-semibold text-[#B18B5E]"
+          class="kw-countdown-heading text-[11px] font-semibold text-[#B18B5E]"
           :class="isKhmer ? '' : 'uppercase tracking-[0.25em]'"
         >
           {{ isKhmer ? 'រាប់ថយក្រោយដល់ថ្ងៃពិសេស' : 'COUNTING DOWN TO OUR DAY' }}
@@ -530,7 +691,7 @@ onUnmounted(() => {
               { value: countdown.seconds, en: 'Seconds', km: 'វិនាទី' },
             ]"
             :key="part.en"
-            class="rounded-xl border border-[#D7C4AA] bg-white/80 px-2 py-4 shadow-xs sm:py-6"
+            class="kw-countdown-tile rounded-xl border border-[#D7C4AA] bg-white/80 px-2 py-4 shadow-xs sm:py-6"
           >
             <strong class="block font-display text-2xl font-medium text-[#29201C] tabular-nums sm:text-4xl">
               {{ String(part.value).padStart(2, '0') }}
@@ -548,62 +709,182 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <!-- Event Schedule -->
-    <section id="schedule" class="bg-white px-5 py-20 sm:px-8">
-      <div class="mx-auto max-w-4xl">
-        <div class="text-center">
+    <!-- Event Schedule: Luxury Alternating Editorial Timeline -->
+    <section
+      id="schedule"
+      ref="scheduleSection"
+      class="schedule-section relative overflow-hidden px-4 py-20 sm:px-8 lg:py-28"
+      :class="
+        invitation.templateKey === 'khmer-classic'
+          ? 'bg-[#802D32] text-[#F8F4EC]'
+          : invitation.templateKey === 'modern-minimal'
+            ? 'bg-white text-[#29201C]'
+            : 'bg-[#FAF5EB] text-[#29201C]'
+      "
+    >
+      <div class="mx-auto max-w-5xl">
+        <div class="schedule-heading mx-auto max-w-2xl text-center">
           <p
-            class="text-[11px] font-semibold text-[#B18B5E]"
-            :class="isKhmer ? '' : 'uppercase tracking-[0.24em]'"
+            class="text-[11px] font-semibold"
+            :class="[
+              isKhmer ? '' : 'uppercase tracking-[0.26em]',
+              invitation.templateKey === 'khmer-classic'
+                ? 'text-[#E6C987]'
+                : invitation.templateKey === 'modern-minimal'
+                  ? 'text-[#777C68]'
+                  : 'text-[#B18B5E]',
+            ]"
           >
-            {{ isKhmer ? 'ថ្ងៃដែលយើងទន្ទឹងរង់ចាំ' : 'THE DAY WE HAVE BEEN WAITING FOR' }}
+            {{ isKhmer ? 'ថ្ងៃដ៏មានន័យរបស់យើង' : 'A DAY TO GATHER AND CELEBRATE' }}
           </p>
           <h2
-            class="mt-2 font-display text-3xl text-[#29201C] sm:text-4xl"
-            :class="isKhmer ? 'leading-[1.45]' : ''"
+            class="mt-3 font-display text-3xl sm:text-5xl"
+            :class="isKhmer ? 'leading-[1.5]' : ''"
           >
-            {{ isKhmer ? 'កម្មវិធីពិធីមង្គលការ' : 'Wedding Celebrations' }}
+            {{ isKhmer ? 'កម្មវិធីមង្គលការ' : 'The Wedding Itinerary' }}
           </h2>
+          <div
+            class="mx-auto mt-5 flex items-center justify-center gap-3"
+            :class="invitation.templateKey === 'khmer-classic' ? 'text-[#D2AE70]' : 'text-[#B18B5E]'"
+            aria-hidden="true"
+          >
+            <span class="h-px w-12 bg-current/45" />
+            <span class="text-sm">◆</span>
+            <span class="h-px w-12 bg-current/45" />
+          </div>
+          <p
+            class="mt-4 text-sm opacity-80"
+            :class="isKhmer ? 'leading-7' : 'leading-6'"
+          >
+            {{
+              isKhmer
+                ? 'សូមចូលរួមជាមួយយើងក្នុងពិធី និងការអបអរដ៏ពិសេសពេញមួយថ្ងៃ។'
+                : 'Join us through the sacred traditions, joyful blessings, and evening banquet.'
+            }}
+          </p>
         </div>
 
-        <div class="mt-12 space-y-4">
-          <article
-            v-for="(event, idx) in invitation.events"
-            :key="event.time"
-            class="flex flex-col gap-4 rounded-2xl border border-[#E8DCCE] bg-[#F8F4EC]/55 p-6 transition hover:border-[#B18B5E]/60 sm:flex-row sm:items-center sm:justify-between sm:p-7"
-          >
-            <div class="flex items-start gap-4">
-              <div
-                class="grid size-11 shrink-0 place-items-center rounded-full border border-[#B18B5E]/40 bg-white text-xs font-semibold text-[#B18B5E]"
-              >
-                0{{ idx + 1 }}
-              </div>
-              <div>
-                <p
-                  class="text-[11px] font-semibold text-[#B18B5E]"
-                  :class="isKhmer ? '' : 'uppercase tracking-[0.18em]'"
-                >
-                  {{ isKhmer ? 'កម្មវិធី' : 'Ceremony' }}
-                </p>
-                <h3 class="mt-1 font-display text-2xl text-[#29201C]">
-                  {{ isKhmer ? event.titleKm : event.title }}
-                </h3>
-                <p
-                  class="mt-1.5 text-sm text-[#6B5F59]"
-                  :class="isKhmer ? 'leading-[1.75]' : 'leading-6'"
-                >
-                  {{ isKhmer ? event.descriptionKm : event.description }}
-                </p>
-              </div>
-            </div>
+        <!-- Vertical Timeline Spine + Alternating Cards -->
+        <div class="schedule-grid relative mt-14">
+          <!-- Center Spine (Desktop) / Left Rail (Mobile) -->
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute top-4 bottom-4 left-5 w-px md:left-1/2 md:-translate-x-1/2"
+            :class="
+              invitation.templateKey === 'khmer-classic'
+                ? 'bg-gradient-to-b from-transparent via-[#D2AE70]/65 to-transparent'
+                : invitation.templateKey === 'modern-minimal'
+                  ? 'bg-gradient-to-b from-transparent via-[#29201C]/25 to-transparent'
+                  : 'bg-gradient-to-b from-transparent via-[#B18B5E]/55 to-transparent'
+            "
+          />
 
-            <div
-              class="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#E8DCCE] bg-white px-4 py-2 text-sm font-medium text-[#29201C] sm:self-center"
+          <div class="space-y-8 md:space-y-10">
+            <article
+              v-for="(event, idx) in invitation.events"
+              :key="event.time + idx"
+              class="schedule-card relative grid items-center gap-4 pl-12 md:grid-cols-[1fr_44px_1fr] md:gap-6 md:pl-0"
             >
-              <Clock :size="14" class="text-[#B18B5E]" />
-              <span>{{ event.time }}</span>
-            </div>
-          </article>
+              <!-- Timeline Node (Left Rail on Mobile / Center Spine on Desktop) -->
+              <div
+                aria-hidden="true"
+                class="absolute top-6 left-5 z-10 grid size-7 -translate-x-1/2 place-items-center rounded-full border shadow-sm md:static md:col-start-2 md:row-start-1 md:mx-auto md:translate-x-0"
+                :class="
+                  invitation.templateKey === 'khmer-classic'
+                    ? 'border-[#D2AE70] bg-[#6B2125] text-[#F7E8C6]'
+                    : invitation.templateKey === 'modern-minimal'
+                      ? 'border-[#29201C] bg-white text-[#29201C]'
+                      : 'border-[#B18B5E] bg-[#FFFDF8] text-[#B18B5E]'
+                "
+              >
+                <span class="text-[10px] font-semibold">{{ idx + 1 }}</span>
+              </div>
+
+              <!-- Opposite Time Column (Desktop Only) -->
+              <div
+                class="hidden md:flex md:row-start-1 md:flex-col md:justify-center"
+                :class="idx % 2 === 0 ? 'md:col-start-3 md:items-start md:text-left' : 'md:col-start-1 md:items-end md:text-right'"
+              >
+                <div
+                  class="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium tabular-nums"
+                  :class="
+                    invitation.templateKey === 'khmer-classic'
+                      ? 'border-[#D2AE70]/45 bg-[#6E2328]/80 text-[#F7E8C6]'
+                      : invitation.templateKey === 'modern-minimal'
+                        ? 'border-[#E8DCCE] bg-[#F8F4EC] text-[#29201C]'
+                        : 'border-[#DFCEB6] bg-white/90 text-[#29201C] shadow-xs'
+                  "
+                >
+                  <MoonStar v-if="isEveningEvent(event.time)" :size="14" class="text-[#B18B5E]" />
+                  <Sun v-else :size="14" class="text-[#B18B5E]" />
+                  <span>{{ event.time }}</span>
+                  <span class="text-xs opacity-65">· {{ getPeriodLabel(event.time) }}</span>
+                </div>
+              </div>
+
+              <!-- Luxury Khmer-Ornamented Ceremony Card (Alternates Left / Right on Desktop) -->
+              <KhmerFrame
+                :variant="selectedFrame"
+                :tone="invitation.templateKey === 'khmer-classic' ? 'gold' : 'champagne'"
+                :surface="invitation.templateKey === 'khmer-classic' ? 'red' : 'ivory'"
+                :show-crest="false"
+                size="sm"
+                class="group relative overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 md:row-start-1"
+                :class="[
+                  idx % 2 === 0 ? 'md:col-start-1 md:text-right' : 'md:col-start-3 md:text-left',
+                  invitation.templateKey === 'khmer-classic'
+                    ? 'bg-[#6B2125] shadow-[0_14px_35px_rgba(20,5,7,0.3)]'
+                    : invitation.templateKey === 'modern-minimal'
+                      ? 'bg-white shadow-xs'
+                      : 'bg-gradient-to-br from-[#FFFDF9] to-[#F6EFE2] shadow-[0_14px_35px_rgba(41,32,28,0.08)]',
+                ]"
+              >
+                <div class="p-7 sm:p-8">
+                  <!-- Mobile Time Badge -->
+                  <div
+                    class="mb-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium tabular-nums md:hidden"
+                    :class="
+                      invitation.templateKey === 'khmer-classic'
+                        ? 'border-[#D2AE70]/45 bg-[#802D32] text-[#F7E8C6]'
+                        : 'border-[#E8DCCE] bg-white text-[#29201C]'
+                    "
+                  >
+                    <Clock :size="12" class="text-[#B18B5E]" />
+                    <span>{{ event.time }}</span>
+                    <span class="opacity-70">· {{ getPeriodLabel(event.time) }}</span>
+                  </div>
+
+                  <p
+                    class="relative text-[10px] font-semibold"
+                    :class="[
+                      isKhmer ? '' : 'uppercase tracking-[0.2em]',
+                      invitation.templateKey === 'khmer-classic'
+                        ? 'text-[#E6C987]'
+                        : invitation.templateKey === 'modern-minimal'
+                          ? 'text-[#777C68]'
+                          : 'text-[#B18B5E]',
+                    ]"
+                  >
+                    {{ isKhmer ? `កម្មវិធីទី ${idx + 1}` : `Ceremony 0${idx + 1}` }}
+                  </p>
+
+                  <h3
+                    class="relative mt-2 font-display text-2xl"
+                    :class="isKhmer ? 'leading-[1.5]' : ''"
+                  >
+                    {{ isKhmer ? event.titleKm : event.title }}
+                  </h3>
+
+                  <p
+                    class="relative mt-2 text-sm opacity-80"
+                    :class="isKhmer ? 'leading-7' : 'leading-6'"
+                  >
+                    {{ isKhmer ? event.descriptionKm : event.description }}
+                  </p>
+                </div>
+              </KhmerFrame>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -611,7 +892,7 @@ onUnmounted(() => {
     <!-- Venue & Map Preview -->
     <section id="venue" class="border-t border-[#E8DCCE] bg-[#F8F4EC] px-5 py-20 sm:px-8">
       <div class="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-12">
-        <div class="md:col-span-6">
+        <div class="kw-venue-copy md:col-span-6">
           <p
             class="text-[11px] font-semibold text-[#B18B5E]"
             :class="isKhmer ? '' : 'uppercase tracking-[0.22em]'"
@@ -651,7 +932,7 @@ onUnmounted(() => {
           </a>
         </div>
 
-        <div class="md:col-span-6">
+        <div class="kw-venue-art md:col-span-6">
           <div class="venue-art relative grid min-h-[300px] place-items-center overflow-hidden rounded-2xl border border-[#E8DCCE] p-6 text-center shadow-md">
             <div class="rounded-xl border border-white/80 bg-white/92 px-8 py-6 backdrop-blur-xs">
               <MapPin :size="22" class="mx-auto mb-2 text-[#B18B5E]" />
@@ -670,7 +951,7 @@ onUnmounted(() => {
     <!-- Photo Gallery -->
     <section id="gallery" class="bg-white px-5 py-20 sm:px-8">
       <div class="mx-auto max-w-5xl">
-        <div class="text-center">
+        <div class="kw-gallery-heading text-center">
           <p
             class="text-[11px] font-semibold text-[#B18B5E]"
             :class="isKhmer ? '' : 'uppercase tracking-[0.22em]'"
@@ -706,9 +987,9 @@ onUnmounted(() => {
     </section>
 
     <!-- Wedding Wishes -->
-    <section class="border-t border-[#E8DCCE] bg-white px-5 py-20 sm:px-8">
+    <section id="wishes" class="border-t border-[#E8DCCE] bg-white px-5 py-20 sm:px-8">
       <div class="mx-auto max-w-3xl">
-        <div class="text-center">
+        <div class="kw-wishes-heading text-center">
           <Sparkles :size="18" class="mx-auto text-[#B18B5E]" />
           <p
             class="mt-2 text-[11px] font-semibold text-[#B18B5E]"
@@ -725,20 +1006,27 @@ onUnmounted(() => {
         </div>
 
         <div class="mt-8 grid gap-4 sm:grid-cols-2">
-          <article
+          <KhmerFrame
             v-for="wish in wishes"
             :key="wish.name + wish.message"
-            class="rounded-xl border border-[#E8DCCE] bg-[#F8F4EC]/70 p-5"
+            :variant="selectedFrame"
+            tone="champagne"
+            surface="ivory"
+            :show-crest="false"
+            size="sm"
+            class="kw-wish-card rounded-xl bg-[#FDF9F1]"
           >
-            <Heart :size="14" class="text-[#B18B5E]" />
-            <p class="mt-3 font-display text-base leading-relaxed text-[#29201C]">
-              “{{ wish.message }}”
-            </p>
-            <p class="mt-3 text-xs font-medium text-[#6B5F59]">— {{ wish.name }}</p>
-          </article>
+            <div class="p-6">
+              <Heart :size="14" class="text-[#B18B5E]" />
+              <p class="mt-3 font-display text-base leading-relaxed text-[#29201C]">
+                “{{ wish.message }}”
+              </p>
+              <p class="mt-3 text-xs font-medium text-[#6B5F59]">— {{ wish.name }}</p>
+            </div>
+          </KhmerFrame>
         </div>
 
-        <form class="mt-8 grid gap-3 rounded-2xl border border-[#E8DCCE] bg-[#F8F4EC]/40 p-5 sm:grid-cols-2" @submit.prevent="addWish">
+        <form class="kw-wish-form mt-8 grid gap-3 rounded-2xl border border-[#E8DCCE] bg-[#F8F4EC]/40 p-5 sm:grid-cols-2" @submit.prevent="addWish">
           <input
             v-model="wishName"
             :placeholder="isKhmer ? 'ឈ្មោះរបស់លោកអ្នក' : 'Your name'"
@@ -763,10 +1051,10 @@ onUnmounted(() => {
     </section>
 
     <!-- RSVP Form -->
-    <InvitationRsvp :mode="invitation.rsvpMode" :locale="locale" />
+    <InvitationRsvp :mode="invitation.rsvpMode" :locale="locale" :frame-variant="selectedFrame" />
 
     <!-- Elegant Closing Footer -->
-    <footer class="bg-[#29201C] px-6 py-16 text-center text-[#F8F4EC]">
+    <footer class="kw-invite-footer bg-[#29201C] px-6 py-16 text-center text-[#F8F4EC]">
       <p
         class="text-[11px] font-medium text-[#B18B5E]"
         :class="isKhmer ? '' : 'uppercase tracking-[0.24em]'"
@@ -870,50 +1158,5 @@ onUnmounted(() => {
 <style scoped>
 .kw-envelope-stage {
   perspective: 1200px;
-}
-
-.kw-envelope-flap {
-  z-index: 30;
-  transform-origin: top center;
-  transform: rotateX(0deg);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s linear 0.28s;
-}
-
-.kw-envelope-stage.is-opening .kw-envelope-flap {
-  z-index: 5;
-  transform: rotateX(175deg);
-}
-
-.kw-wax-pin {
-  transition: opacity 0.3s ease, transform 0.35s ease;
-}
-
-.kw-envelope-stage.is-opening .kw-wax-pin {
-  opacity: 0;
-  transform: translateY(-10px) scale(0.85);
-}
-
-.kw-envelope-letter {
-  z-index: 10;
-  opacity: 0;
-  transform: translateY(16px) scale(0.95);
-  transition:
-    opacity 0.25s ease 0.22s,
-    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.26s,
-    z-index 0s linear 0.36s;
-}
-
-.kw-envelope-stage.is-opening .kw-envelope-letter {
-  z-index: 25;
-  opacity: 1;
-  transform: translateY(-108px) scale(1.02);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kw-envelope-flap,
-  .kw-wax-pin,
-  .kw-envelope-letter {
-    transition: none;
-  }
 }
 </style>

@@ -55,10 +55,19 @@ const sections: ReadonlyArray<{ id: EditorSection; icon: unknown; en: string; km
   { id: 'couple', icon: Heart, en: 'Couple Info', km: 'ព័ត៌មានគូស្វាមីភរិយា' },
   { id: 'venue', icon: CalendarDays, en: 'Date & Venue', km: 'ថ្ងៃខែ និងទីតាំង' },
   { id: 'story', icon: BookOpen, en: 'Love Story', km: 'រឿងរ៉ាវស្នេហា' },
-  { id: 'events', icon: Clock, en: 'Ceremonies', km: 'កម្មវិធីពិធី' },
+  { id: 'events', icon: Clock, en: 'Wedding Schedule', km: 'កម្មវិធីមង្គលការ' },
   { id: 'theme', icon: Palette, en: 'Theme & Frame', km: 'ម៉ូដ និងស៊ុមខ្មែរ' },
   { id: 'rsvp', icon: Users, en: 'RSVP Settings', km: 'ការកំណត់ RSVP' },
 ]
+
+const ceremonyPresets = [
+  { title: 'Morning program', titleKm: 'កម្មវិធីពេលព្រឹក' },
+  { title: 'Evening program', titleKm: 'កម្មវិធីពេលល្ងាច' },
+  { title: 'Buddhist blessing ceremony', titleKm: 'ពិធីសូត្រមន្ត' },
+  { title: 'Wedding procession', titleKm: 'ពិធីហែជំនូន' },
+  { title: 'Hair-cutting ceremony', titleKm: 'ពិធីកាត់សក់' },
+  { title: 'Wedding reception', titleKm: 'ពិធីជប់លៀង' },
+] as const
 
 const frameOptions: ReadonlyArray<{ id: KhmerFrameVariant; en: string; km: string }> = [
   { id: 'romduol-floral', en: 'Romduol Floral', km: 'ក្បាច់ផ្ការំដួល' },
@@ -125,10 +134,10 @@ function addEvent(): void {
     ...invitation.value.events,
     {
       time: '11:00',
-      title: 'Blessing Ceremony',
-      titleKm: 'ពិធីកាត់សក់ និងចងដៃ',
-      description: 'Traditional blessing with elders and guests',
-      descriptionKm: 'ពិធីប្រពៃណីជាមួយចាស់ទុំ និងភ្ញៀវកិត្តិយស',
+      title: 'Morning program',
+      titleKm: 'កម្មវិធីពេលព្រឹក',
+      description: 'Traditional ceremonies with family and guests',
+      descriptionKm: 'ពិធីប្រពៃណីជាមួយក្រុមគ្រួសារ និងភ្ញៀវកិត្តិយស',
     },
   ]
   patchInvitation({ events: next })
@@ -343,7 +352,7 @@ watch(
             <!-- Live Schedule Preview -->
             <section class="border-t border-[#E8DCCE] bg-white px-5 py-10 @xl:px-8">
               <p class="text-center text-[10px] font-semibold text-[#B18B5E]">
-                {{ isKhmer ? 'កម្មវិធីពិធីមង្គលការ' : 'WEDDING SCHEDULE' }}
+                {{ isKhmer ? 'កម្មវិធីមង្គលការ' : 'WEDDING SCHEDULE' }}
               </p>
               <p class="mt-1 text-center text-xs text-[#6B5F59]">
                 {{ formatWeddingDate(invitation.date, locale) }}
@@ -536,6 +545,17 @@ watch(
                 <Trash2 :size="15" />
               </button>
             </div>
+            <select
+              :value="ceremonyPresets.find((preset) => preset.titleKm === ev.titleKm)?.titleKm ?? ''"
+              class="w-full rounded-md border border-[#E8DCCE] bg-white px-3 py-2 text-xs"
+              :aria-label="isKhmer ? 'ជ្រើសរើសកម្មវិធីមង្គលការ' : 'Choose a wedding schedule item'"
+              @change="(() => { const preset = ceremonyPresets.find((item) => item.titleKm === ($event.target as HTMLSelectElement).value); if (preset) updateEvent(idx, { title: preset.title, titleKm: preset.titleKm }) })()"
+            >
+              <option value="">{{ isKhmer ? 'ជ្រើសរើស ឬបញ្ចូលចំណងជើងដោយខ្លួនឯង' : 'Choose a common item or enter a custom title' }}</option>
+              <option v-for="preset in ceremonyPresets" :key="preset.titleKm" :value="preset.titleKm">
+                {{ isKhmer ? preset.titleKm : preset.title }}
+              </option>
+            </select>
             <input
               :value="ev.titleKm"
               placeholder="ចំណងជើងកម្មវិធី (ខ្មែរ)"

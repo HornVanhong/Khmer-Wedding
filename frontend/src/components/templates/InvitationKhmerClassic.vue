@@ -114,7 +114,7 @@ const isKhmer = computed(() => locale.value === 'km')
     <!-- Story Section on Warm Parchment Inner Card -->
     <section id="story" class="bg-[#F8F4EC] px-5 py-16 text-[#29201C] @xl:px-8 @xl:py-20">
       <div class="mx-auto grid max-w-5xl items-center gap-8 @2xl:grid-cols-12">
-        <div class="@2xl:col-span-5">
+        <div class="kw-story-media @2xl:col-span-5">
           <div class="rounded-xl border-2 border-[#D2AE70]/60 bg-white p-2.5 shadow-lg">
             <img
               :src="props.invitation.gallery[1] ?? props.invitation.gallery[0]"
@@ -125,7 +125,7 @@ const isKhmer = computed(() => locale.value === 'km')
           </div>
         </div>
 
-        <div class="@2xl:col-span-7">
+        <div class="kw-story-body @2xl:col-span-7">
           <p
             class="text-xs font-semibold text-[#802D32]"
             :class="isKhmer ? '' : 'uppercase tracking-[0.22em]'"

@@ -5,8 +5,18 @@ import type { RsvpMode } from '@/types/invitation'
 import type { Locale } from '@/types/locale'
 import SelectField from '@/components/ui/SelectField.vue'
 import type { SelectOption } from '@/components/ui/SelectField.vue'
+import KhmerFrame, { type KhmerFrameVariant } from '@/components/wedding/KhmerFrame.vue'
 
-const props = defineProps<{ mode: RsvpMode; locale: Locale }>()
+const props = withDefaults(
+  defineProps<{
+    mode: RsvpMode
+    locale: Locale
+    frameVariant?: KhmerFrameVariant
+  }>(),
+  {
+    frameVariant: 'romduol-floral',
+  },
+)
 const isKhmer = computed(() => props.locale === 'km')
 
 const attendanceOptions = computed<ReadonlyArray<SelectOption>>(() =>
@@ -82,8 +92,13 @@ function submit(): void {
         </p>
       </div>
 
-      <div
-        class="mt-9 rounded-2xl border border-[#E8DCCE] bg-white p-6 shadow-[0_20px_50px_-15px_rgba(41,32,28,0.1)] sm:p-9"
+      <KhmerFrame
+        :variant="props.frameVariant"
+        tone="champagne"
+        surface="white"
+        size="sm"
+        :show-crest="false"
+        class="mt-9 rounded-2xl bg-white p-7 shadow-[0_20px_50px_-15px_rgba(41,32,28,0.1)] sm:p-10"
       >
         <!-- Mode Preview Switch -->
         <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#E8DCCE] pb-4">
@@ -218,7 +233,7 @@ function submit(): void {
             {{ isKhmer ? 'បញ្ជាក់ការចូលរួម' : 'Send RSVP' }}
           </button>
         </form>
-      </div>
+      </KhmerFrame>
     </div>
   </section>
 </template>

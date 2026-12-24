@@ -107,7 +107,7 @@ const isKhmer = computed(() => locale.value === 'km')
     <!-- Couple Story & Editorial Introduction -->
     <section id="story" class="bg-white px-5 py-16 @xl:px-8 @xl:py-20">
       <div class="mx-auto grid max-w-5xl items-center gap-8 @2xl:grid-cols-12 @2xl:gap-12">
-        <div class="relative @2xl:col-span-6">
+        <div class="kw-story-media relative @2xl:col-span-6">
           <div
             aria-hidden="true"
             class="pointer-events-none absolute -inset-2 rounded-2xl border border-[#E8DCCE] @xl:-inset-3"
@@ -120,7 +120,7 @@ const isKhmer = computed(() => locale.value === 'km')
           />
         </div>
 
-        <div class="@2xl:col-span-6">
+        <div class="kw-story-body @2xl:col-span-6">
           <p
             class="text-[11px] font-semibold text-[#B18B5E]"
             :class="isKhmer ? '' : 'uppercase tracking-[0.22em]'"

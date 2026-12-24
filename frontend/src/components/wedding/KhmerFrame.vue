@@ -13,12 +13,14 @@ const props = withDefaults(
     tone?: 'gold' | 'champagne' | 'sage'
     surface?: 'red' | 'ivory' | 'white'
     showCrest?: boolean
+    size?: 'sm' | 'md'
   }>(),
   {
     variant: 'angkor-royal',
     tone: 'gold',
     surface: 'red',
     showCrest: true,
+    size: 'md',
   },
 )
 
@@ -40,12 +42,21 @@ const badgeFill = computed(() => {
   return '#75262B'
 })
 
-const corners = [
-  'top-2 left-2 sm:top-2.5 sm:left-2.5',
-  'top-2 right-2 sm:top-2.5 sm:right-2.5 -scale-x-100',
-  'bottom-2 left-2 sm:bottom-2.5 sm:left-2.5 -scale-y-100',
-  'bottom-2 right-2 sm:bottom-2.5 sm:right-2.5 -scale-100',
-]
+const corners = computed(() =>
+  props.size === 'sm'
+    ? [
+        'top-1 left-1 sm:top-1.5 sm:left-1.5',
+        'top-1 right-1 sm:top-1.5 sm:right-1.5 -scale-x-100',
+        'bottom-1 left-1 sm:bottom-1.5 sm:left-1.5 -scale-y-100',
+        'bottom-1 right-1 sm:bottom-1.5 sm:right-1.5 -scale-100',
+      ]
+    : [
+        'top-2 left-2 sm:top-2.5 sm:left-2.5',
+        'top-2 right-2 sm:top-2.5 sm:right-2.5 -scale-x-100',
+        'bottom-2 left-2 sm:bottom-2.5 sm:left-2.5 -scale-y-100',
+        'bottom-2 right-2 sm:bottom-2.5 sm:right-2.5 -scale-100',
+      ],
+)
 </script>
 
 <template>
@@ -53,8 +64,9 @@ const corners = [
     <!-- Variant-Specific Continuous Outer & Inner Borders -->
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-2.5 sm:inset-3"
+      class="pointer-events-none absolute"
       :class="[
+        props.size === 'sm' ? 'inset-1.5 sm:inset-2' : 'inset-2.5 sm:inset-3',
         props.variant === 'romduol-floral' ? 'rounded-2xl border-[1.5px]' : '',
         props.variant === 'angkor-royal' ? 'rounded-sm border-[1.5px]' : '',
         props.variant === 'kbach-diamond' ? 'rounded-md border-[2px]' : '',
@@ -64,8 +76,9 @@ const corners = [
     />
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-[16px] sm:inset-[18px]"
+      class="pointer-events-none absolute"
       :class="[
+        props.size === 'sm' ? 'inset-[10px] sm:inset-[12px]' : 'inset-[16px] sm:inset-[18px]',
         props.variant === 'romduol-floral' ? 'rounded-xl border' : '',
         props.variant === 'angkor-royal' ? 'rounded-sm border' : '',
         props.variant === 'kbach-diamond' ? 'rounded-sm border border-dashed' : '',
@@ -81,8 +94,8 @@ const corners = [
       aria-hidden="true"
       viewBox="0 0 72 72"
       fill="none"
-      class="pointer-events-none absolute z-10 size-12 sm:size-16"
-      :class="corner"
+      class="pointer-events-none absolute z-10"
+      :class="[corner, props.size === 'sm' ? 'size-8 sm:size-10' : 'size-12 sm:size-16']"
       :style="{ color: strokeColor }"
     >
       <!-- 1. ANGKOR ROYAL (ក្បាច់ភ្ញីទេសអង្គរ) -->

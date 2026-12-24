@@ -312,7 +312,7 @@ const demoAttendance = ref<'attending' | 'maybe' | 'declined'>('attending')
                     isKhmerClassic ? 'text-[#E6C987]' : isModern ? 'text-[#777C68]' : 'text-[#B18B5E]',
                   ]"
                 >
-                  {{ isKhmer ? 'កម្មវិធីពិធីមង្គលការ' : 'WEDDING SCHEDULE' }}
+                  {{ isKhmer ? 'កម្មវិធីមង្គលការ' : 'WEDDING SCHEDULE' }}
                 </p>
                 <h3
                   class="mt-2 font-display text-2xl @xl:text-3xl"

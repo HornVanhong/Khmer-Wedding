@@ -40,8 +40,17 @@ function hydrateInvitations(stored: Record<string, PublicWeddingInvitation>): Re
   for (const [slug, def] of Object.entries(defaults)) {
     if (!result[slug]) {
       result[slug] = def
-    } else if (!result[slug]!.musicUrl && def.musicUrl) {
-      result[slug] = { ...result[slug]!, musicUrl: def.musicUrl }
+    } else {
+      const current = result[slug]!
+      const currentTitles = new Set(current.events.map((event) => event.titleKm))
+      const missingDefaultEvents = def.events.filter((event) => !currentTitles.has(event.titleKm))
+      result[slug] = {
+        ...current,
+        events: current.events.length < def.events.length
+          ? [...current.events, ...missingDefaultEvents]
+          : current.events,
+        musicUrl: current.musicUrl || def.musicUrl,
+      }
     }
   }
   return result

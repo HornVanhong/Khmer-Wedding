@@ -112,7 +112,7 @@ const isKhmer = computed(() => locale.value === 'km')
     <!-- Editorial Quote Story -->
     <section id="story" class="border-t border-[#E8DCCE] bg-[#F8F4EC]/45 px-6 py-16 @xl:px-12 @2xl:py-20">
       <div class="mx-auto grid max-w-5xl items-center gap-8 @2xl:grid-cols-12">
-        <div class="@2xl:col-span-4">
+        <div class="kw-story-media @2xl:col-span-4">
           <p
             class="text-xs font-semibold text-[#777C68]"
             :class="isKhmer ? '' : 'uppercase tracking-[0.2em]'"
@@ -123,7 +123,7 @@ const isKhmer = computed(() => locale.value === 'km')
             {{ isKhmer ? 'ភាពសាមញ្ញដ៏មានន័យ' : 'Quiet joy, shared' }}
           </h2>
         </div>
-        <div class="@2xl:col-span-8">
+        <div class="kw-story-body @2xl:col-span-8">
           <p
             class="font-display text-lg text-[#29201C] @xl:text-2xl"
             :class="isKhmer ? 'leading-[1.75]' : 'leading-relaxed'"

@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight, CalendarDays, Heart, MapPin, QrCode, Sparkles } from 'lucide-vue-next'
 import TemplateCard from '@/components/wedding/TemplateCard.vue'
 import KhmerFrame from '@/components/wedding/KhmerFrame.vue'
@@ -12,6 +14,82 @@ const { locale } = useLocale()
 const templates = useTemplateStore().templates
 const openFaq = ref(0)
 const kh = computed(() => locale.value === 'km')
+const pageRef = ref<HTMLElement | null>(null)
+let gsapCtx: gsap.Context | undefined
+
+onMounted(() => {
+  if (!pageRef.value) return
+  gsap.registerPlugin(ScrollTrigger)
+
+  gsapCtx = gsap.context(() => {
+    // Hero entrance on initial load
+    gsap.fromTo(
+      '.kw-home-hero-copy',
+      { autoAlpha: 0, y: 26 },
+      { autoAlpha: 1, y: 0, duration: 0.78, ease: 'power3.out' },
+    )
+    gsap.fromTo(
+      '.kw-home-hero-art',
+      { autoAlpha: 0, y: 32, scale: 0.96 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.9, delay: 0.14, ease: 'power3.out' },
+    )
+
+    const revealEach = (
+      selector: string,
+      fromVars: gsap.TweenVars,
+      duration = 0.68,
+      start = 'top 86%',
+      end = 'bottom 10%',
+    ): void => {
+      const els = pageRef.value?.querySelectorAll<HTMLElement>(selector)
+      if (!els?.length) return
+      els.forEach((el, idx) => {
+        gsap.fromTo(
+          el,
+          { autoAlpha: 0, ...fromVars },
+          {
+            autoAlpha: 1,
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration,
+            delay: (idx % 3) * 0.08,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: el,
+              start,
+              end,
+              toggleActions: 'play reverse play reverse',
+            },
+          },
+        )
+      })
+    }
+
+    revealEach('.kw-home-trust', { y: 18 }, 0.55, 'top 90%', 'bottom 8%')
+    revealEach('.kw-home-how-head', { y: 24 }, 0.65, 'top 86%', 'bottom 10%')
+    revealEach('.kw-home-step', { y: 34, scale: 0.96 }, 0.68, 'top 86%', 'bottom 10%')
+
+    revealEach('.kw-home-tpl-head', { y: 24 }, 0.65, 'top 86%', 'bottom 10%')
+    revealEach('.kw-home-tpl-card', { y: 34, scale: 0.96 }, 0.72, 'top 86%', 'bottom 10%')
+
+    revealEach('.kw-home-lang-copy', { x: -28, y: 14 }, 0.7, 'top 85%', 'bottom 10%')
+    revealEach('.kw-home-lang-card', { y: 30, scale: 0.95 }, 0.68, 'top 86%', 'bottom 10%')
+
+    revealEach('.kw-home-quote', { y: 28, scale: 0.96 }, 0.75, 'top 85%', 'bottom 10%')
+    revealEach('.kw-home-plan-head', { y: 22 }, 0.6, 'top 86%', 'bottom 10%')
+    revealEach('.kw-home-plan-card', { y: 32, scale: 0.96 }, 0.7, 'top 86%', 'bottom 10%')
+
+    revealEach('.kw-home-faq-box', { y: 30 }, 0.7, 'top 86%', 'bottom 10%')
+    revealEach('.kw-home-cta', { y: 32, scale: 0.96 }, 0.75, 'top 90%', 'bottom 0%')
+  }, pageRef.value)
+
+  ScrollTrigger.refresh()
+})
+
+onUnmounted(() => {
+  gsapCtx?.revert()
+})
 
 const faqs = computed(() =>
   kh.value
@@ -29,16 +107,21 @@ const faqs = computed(() =>
 </script>
 
 <template>
-  <div :lang="locale">
+  <div ref="pageRef" :lang="locale">
     <!-- Hero Section: Transparent Over Whole-Site Wedding Background + Couple Arch Showcase -->
     <section class="landing-hero relative overflow-hidden">
       <div
         class="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 md:grid-cols-12 md:px-10 md:py-20"
       >
-        <!-- Left Copy inside Soft Frosted Editorial Card for Crisp Legibility -->
-        <div class="rounded-3xl border border-white/75 bg-[#F8F4EC]/72 p-7 shadow-[0_24px_60px_rgba(41,32,28,0.08)] backdrop-blur-md sm:p-10 md:col-span-6 lg:col-span-7">
+        <!-- Left Copy inside Soft Frosted Editorial Card with Khmer Royal Kbach Frame -->
+        <KhmerFrame
+          variant="angkor-royal"
+          tone="champagne"
+          surface="ivory"
+          class="kw-home-hero-copy rounded-2xl border border-[#DFCEB6] bg-[#F8F4EC]/90 px-7 pt-11 pb-10 shadow-[0_24px_60px_rgba(41,32,28,0.10)] backdrop-blur-md sm:px-12 sm:pt-12 sm:pb-11 md:col-span-6 lg:col-span-7"
+        >
           <p
-            class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#E8DCCE] bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-[#B18B5E]"
+            class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#E8DCCE] bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[#B18B5E]"
             :class="kh ? '' : 'uppercase tracking-[0.2em]'"
           >
             <Sparkles :size="14" />
@@ -86,10 +169,10 @@ const faqs = computed(() =>
             <Heart :size="14" class="text-[#B18B5E]" />
             <span>{{ kh ? 'រចនាឡើងសម្រាប់ថ្ងៃដ៏មានន័យ' : 'Crafted for Cambodian weddings · Khmer & English' }}</span>
           </p>
-        </div>
+        </KhmerFrame>
 
         <!-- Right Visual: Cambodian Couple Portrait in Gold Arch + Floating Invite Card Below Faces -->
-        <div class="relative mx-auto w-full max-w-[430px] md:col-span-6 lg:col-span-5">
+        <div class="kw-home-hero-art relative mx-auto w-full max-w-[430px] md:col-span-6 lg:col-span-5">
           <div
             class="relative overflow-hidden rounded-t-[210px] rounded-b-3xl border border-[#DFCEB6] bg-white/90 p-3 shadow-[0_30px_80px_rgba(41,32,28,0.18)] backdrop-blur-sm"
           >
@@ -137,7 +220,7 @@ const faqs = computed(() =>
     </section>
 
     <!-- Trust Strip -->
-    <div class="flex flex-col items-center gap-2 border-y border-[#E8DCCE]/80 bg-white/70 px-6 py-4 text-center text-[10px] text-[#6B5F59] backdrop-blur-sm sm:flex-row sm:gap-4 sm:px-8 sm:py-5">
+    <div class="kw-home-trust flex flex-col items-center gap-2 border-y border-[#E8DCCE]/80 bg-white/70 px-6 py-4 text-center text-[10px] text-[#6B5F59] backdrop-blur-sm sm:flex-row sm:gap-4 sm:px-8 sm:py-5">
       <span class="flex-1" :class="kh ? '' : 'tracking-[0.17em] uppercase'">
         {{ kh ? 'រចនាសម្រាប់ថ្ងៃដ៏មានន័យបំផុត' : 'DESIGNED FOR YOUR MOST MEANINGFUL DAY' }}
       </span>
@@ -147,23 +230,25 @@ const faqs = computed(() =>
 
     <!-- How It Works -->
     <section id="how" class="bg-[#F8F4EC]/55 px-6 py-20 text-center backdrop-blur-[1px]">
-      <p
-        class="text-[11px] font-semibold text-[#B18B5E]"
-        :class="kh ? '' : 'uppercase tracking-[0.2em]'"
-      >
-        {{ kh ? 'របៀបប្រើប្រាស់' : 'A SIMPLE WAY TO BEGIN' }}
-      </p>
-      <h2
-        class="mx-auto mt-3 max-w-2xl font-display text-3xl text-[#29201C] md:text-4xl"
-        :class="kh ? 'leading-[1.45]' : ''"
-      >
-        {{ kh ? 'ព័ត៌មានសំខាន់ៗសម្រាប់ភ្ញៀវនៅក្នុងកន្លែងតែមួយ។' : 'Everything your guests need, in one lovely place.' }}
-      </h2>
+      <div class="kw-home-how-head">
+        <p
+          class="text-[11px] font-semibold text-[#B18B5E]"
+          :class="kh ? '' : 'uppercase tracking-[0.2em]'"
+        >
+          {{ kh ? 'របៀបប្រើប្រាស់' : 'A SIMPLE WAY TO BEGIN' }}
+        </p>
+        <h2
+          class="mx-auto mt-3 max-w-2xl font-display text-3xl text-[#29201C] md:text-4xl"
+          :class="kh ? 'leading-[1.45]' : ''"
+        >
+          {{ kh ? 'ព័ត៌មានសំខាន់ៗសម្រាប់ភ្ញៀវនៅក្នុងកន្លែងតែមួយ។' : 'Everything your guests need, in one lovely place.' }}
+        </h2>
+      </div>
       <div class="mx-auto mt-12 grid max-w-5xl gap-8 md:grid-cols-3">
         <article
           v-for="(icon, i) in [Heart, CalendarDays, QrCode]"
           :key="i"
-          class="rounded-2xl border border-white/80 bg-white/86 px-6 py-8 shadow-sm backdrop-blur-md"
+          class="kw-home-step rounded-2xl border border-white/80 bg-white/86 px-6 py-8 shadow-sm backdrop-blur-md"
         >
           <div class="mx-auto grid size-14 place-items-center rounded-full border border-[#E8DCCE] bg-[#F8F4EC] text-[#B18B5E]">
             <component :is="icon" />
@@ -189,29 +274,33 @@ const faqs = computed(() =>
     <!-- Templates Showcase -->
     <section id="templates" class="bg-[#EEE6DA]/65 px-6 py-20 backdrop-blur-xs md:px-10">
       <div class="mx-auto max-w-7xl">
-        <p
-          class="text-[11px] font-semibold text-[#B18B5E]"
-          :class="kh ? '' : 'uppercase tracking-[0.2em]'"
-        >
-          {{ kh ? 'ជ្រើសរើសរចនាបថ' : 'A FIRST LOOK' }}
-        </p>
-        <div class="mb-9 flex flex-wrap items-end justify-between gap-4">
-          <h2 class="mt-2 font-display text-3xl text-[#29201C] md:text-4xl">
-            {{ kh ? 'រចនាបថដែលត្រូវនឹងអ្នក' : 'Find the style that feels like you.' }}
-          </h2>
-          <RouterLink to="/templates" class="text-sm font-medium text-[#B18B5E] hover:underline">
-            {{ kh ? 'មើលគ្រប់ម៉ូដ →' : 'View all templates →' }}
-          </RouterLink>
+        <div class="kw-home-tpl-head">
+          <p
+            class="text-[11px] font-semibold text-[#B18B5E]"
+            :class="kh ? '' : 'uppercase tracking-[0.2em]'"
+          >
+            {{ kh ? 'ជ្រើសរើសរចនាបថ' : 'A FIRST LOOK' }}
+          </p>
+          <div class="mb-9 flex flex-wrap items-end justify-between gap-4">
+            <h2 class="mt-2 font-display text-3xl text-[#29201C] md:text-4xl">
+              {{ kh ? 'រចនាបថដែលត្រូវនឹងអ្នក' : 'Find the style that feels like you.' }}
+            </h2>
+            <RouterLink to="/templates" class="text-sm font-medium text-[#B18B5E] hover:underline">
+              {{ kh ? 'មើលគ្រប់ម៉ូដ →' : 'View all templates →' }}
+            </RouterLink>
+          </div>
         </div>
         <div class="grid gap-6 md:grid-cols-3">
-          <TemplateCard v-for="template in templates" :key="template.key" :template="template" />
+          <div v-for="template in templates" :key="template.key" class="kw-home-tpl-card">
+            <TemplateCard :template="template" />
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Bilingual Spotlight -->
     <section id="features" class="mx-auto grid max-w-7xl items-center gap-10 px-6 py-20 md:grid-cols-2 md:px-10">
-      <div class="rounded-3xl border border-white/75 bg-white/78 p-7 shadow-xs backdrop-blur-md sm:p-9">
+      <div class="kw-home-lang-copy rounded-3xl border border-white/75 bg-white/78 p-7 shadow-xs backdrop-blur-md sm:p-9">
         <p
           class="text-[11px] font-semibold text-[#B18B5E]"
           :class="kh ? '' : 'uppercase tracking-[0.2em]'"
@@ -236,13 +325,13 @@ const faqs = computed(() =>
         </p>
       </div>
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div class="grid min-h-48 place-items-center rounded-2xl border border-[#E8DCCE] bg-white/90 p-6 text-center font-khmer text-2xl text-[#802D32] shadow-sm backdrop-blur-sm">
+        <div class="kw-home-lang-card grid min-h-48 place-items-center rounded-2xl border border-[#E8DCCE] bg-white/90 p-6 text-center font-khmer text-2xl text-[#802D32] shadow-sm backdrop-blur-sm">
           <div>
             សិរីមង្គល
             <small class="mt-2 block font-sans text-xs text-[#6B5F59]">Noto Serif Khmer</small>
           </div>
         </div>
-        <div class="grid min-h-48 place-items-center rounded-2xl bg-[#29201C]/95 p-6 text-center font-display text-3xl text-[#F8F4EC] shadow-sm">
+        <div class="kw-home-lang-card grid min-h-48 place-items-center rounded-2xl bg-[#29201C]/95 p-6 text-center font-display text-3xl text-[#F8F4EC] shadow-sm">
           <div>
             With love
             <small class="mt-2 block font-sans text-xs text-[#B18B5E]">Made in Cambodia</small>
@@ -259,7 +348,7 @@ const faqs = computed(() =>
         :style="{ backgroundImage: `url(${weddingCeremonyImg})` }"
       />
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[#F8F4EC]/78" />
-      <div class="relative z-10 mx-auto max-w-2xl rounded-2xl border border-white/80 bg-white/80 p-8 shadow-sm backdrop-blur-md">
+      <div class="kw-home-quote relative z-10 mx-auto max-w-2xl rounded-2xl border border-white/80 bg-white/80 p-8 shadow-sm backdrop-blur-md">
         <p class="text-[11px] font-semibold tracking-[0.2em] text-[#B18B5E]">KIND WORDS</p>
         <blockquote
           class="mt-5 font-display text-2xl text-[#29201C]"
@@ -279,11 +368,13 @@ const faqs = computed(() =>
 
     <!-- Starter Plan Preview -->
     <section class="bg-[#F8F4EC]/50 px-6 py-20 text-center">
-      <p class="text-[11px] font-semibold tracking-[0.2em] text-[#B18B5E]">A LOVELY PLACE TO START</p>
-      <h2 class="mt-3 font-display text-3xl text-[#29201C] md:text-4xl">
-        {{ kh ? 'ជ្រើសរើសគម្រោងដែលសមនឹងអ្នក' : 'A plan for every celebration' }}
-      </h2>
-      <div class="mx-auto mt-9 max-w-sm rounded-2xl border border-[#E8DCCE] bg-white/92 p-8 text-left shadow-sm backdrop-blur-md">
+      <div class="kw-home-plan-head">
+        <p class="text-[11px] font-semibold tracking-[0.2em] text-[#B18B5E]">A LOVELY PLACE TO START</p>
+        <h2 class="mt-3 font-display text-3xl text-[#29201C] md:text-4xl">
+          {{ kh ? 'ជ្រើសរើសគម្រោងដែលសមនឹងអ្នក' : 'A plan for every celebration' }}
+        </h2>
+      </div>
+      <div class="kw-home-plan-card mx-auto mt-9 max-w-sm rounded-2xl border border-[#E8DCCE] bg-white/92 p-8 text-left shadow-sm backdrop-blur-md">
         <p class="text-xs font-medium uppercase tracking-widest text-[#B18B5E]">
           {{ kh ? 'ចាប់ផ្តើម' : 'STARTER' }}
         </p>
@@ -304,7 +395,7 @@ const faqs = computed(() =>
 
     <!-- FAQ -->
     <section class="bg-[#EEE6DA]/70 px-6 py-20 backdrop-blur-xs">
-      <div class="mx-auto max-w-2xl rounded-2xl border border-white/75 bg-white/80 p-7 shadow-xs backdrop-blur-md sm:p-10">
+      <div class="kw-home-faq-box mx-auto max-w-2xl rounded-2xl border border-white/75 bg-white/80 p-7 shadow-xs backdrop-blur-md sm:p-10">
         <h2 class="text-center font-display text-3xl text-[#29201C]">
           {{ kh ? 'សំណួរដែលសួរញឹកញាប់' : 'Frequently asked questions' }}
         </h2>
@@ -330,7 +421,7 @@ const faqs = computed(() =>
 
     <!-- Closing CTA -->
     <section class="relative overflow-hidden px-6 py-24 text-center">
-      <div class="relative z-10 mx-auto max-w-2xl rounded-3xl border border-white/80 bg-white/82 px-7 py-12 shadow-md backdrop-blur-md">
+      <div class="kw-home-cta relative z-10 mx-auto max-w-2xl rounded-3xl border border-white/80 bg-white/82 px-7 py-12 shadow-md backdrop-blur-md">
         <Heart class="mx-auto text-[#B18B5E]" />
         <h2
           class="mx-auto mt-4 font-display text-3xl text-[#29201C] md:text-4xl"

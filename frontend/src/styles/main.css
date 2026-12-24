@@ -107,3 +107,8 @@ body { margin: 0; background: var(--color-ivory); }
 .snackbar-enter-active,.snackbar-leave-active { transition: opacity .2s ease, transform .2s ease; }
 .snackbar-enter-from,.snackbar-leave-to { transform: translateY(8px); opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .tooltip-bubble,.snackbar-enter-active,.snackbar-leave-active { transition: none; } }
+.schedule-section { background: #faf7f2; }
+.schedule-card { transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .schedule-card { transform: none !important; transition: none !important; }
+}
